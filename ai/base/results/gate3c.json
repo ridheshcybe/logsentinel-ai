@@ -1,0 +1,42 @@
+{
+  "dataset": "augsburg",
+  "device": "mps",
+  "seed": 42,
+  "epochs": 80,
+  "n_train": 608,
+  "n_val": 153,
+  "n_test": 77533,
+  "temperature": 0.9190347790718079,
+  "val_nll_after": 0.1819181889295578,
+  "ece_before": 0.05373184355643565,
+  "ece_after": 0.06360013580081791,
+  "cloud_robustness_curve": [
+    {
+      "cloud_fraction": 0.0,
+      "oa": 0.8644706125133814,
+      "macro_f1": 0.5627319282220282
+    },
+    {
+      "cloud_fraction": 0.25,
+      "oa": 0.8468652057833439,
+      "macro_f1": 0.5198831626256861
+    },
+    {
+      "cloud_fraction": 0.5,
+      "oa": 0.8302142313595501,
+      "macro_f1": 0.4839373336795233
+    },
+    {
+      "cloud_fraction": 0.75,
+      "oa": 0.8141049617582191,
+      "macro_f1": 0.44929785676563716
+    },
+    {
+      "cloud_fraction": 1.0,
+      "oa": 0.7988985335276592,
+      "macro_f1": 0.4176331195580028
+    }
+  ],
+  "plot": "ai/base/results/cloud_robustness.png",
+  "checkpoint": "ai/base/checkpoints/fusion_augsburg.pt"
+}

@@ -31,3 +31,9 @@
 - **Saved outputs (read metrics from JSON only):** `ai/base/results/gate1.json`, `ai/base/checkpoints/spectral_vit.pt`.
 - **Open failures:** None.
 - **Next action:** Await user approval before starting Gate 3a (SAR pipeline on MDAS).
+
+### 2026-12-26 — `gate3a + gate3c: Augsburg SAR+HSI baseline, fusion, calibration, cloud curve -- pass`
+- **Data:** Compact Augsburg SAR+HSI (`49.94 MB`, gitignored) under `ai/base/data/raw/augsburg/Augsburg/`.
+- **Saved outputs (read metrics from JSON only):** `ai/base/results/{gate3a.json,gate3c.json,cloud_robustness.png}`, `ai/base/checkpoints/fusion_augsburg.pt`.
+- **Open failures:** None (naive cross-modal FFT co-registration on speckled raw SAR vs HSI reported `passed=False` honestly; benchmark arrays are pre-aligned on `332x485`).
+- **Next action:** Ready for **Ship** phase (backend + console using real API / Pune AOI ingest) when approved.
