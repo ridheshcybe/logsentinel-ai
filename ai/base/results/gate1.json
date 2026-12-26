@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "device": "mps",
+  "epochs": 15,
+  "shared_backbone": true,
+  "salinas": {
+    "num_bands": 204,
+    "n_train": 30802,
+    "n_test": 8761,
+    "test_oa": 0.718068713617167,
+    "test_macro_f1": 0.8097967711462799
+  },
+  "indian_pines": {
+    "num_bands": 200,
+    "n_train": 7168,
+    "n_test": 3081,
+    "test_oa": 0.46575787082116193,
+    "test_macro_f1": 0.43806014350685507
+  },
+  "checkpoint": "ai/base/checkpoints/spectral_vit.pt"
+}

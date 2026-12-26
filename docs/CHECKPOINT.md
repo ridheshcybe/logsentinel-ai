@@ -25,3 +25,9 @@
 - **Saved outputs (read metrics from JSON only):** `ai/base/results/{salinas_split.png,baseline.json,overfit.json,shuffle.json,leakage.json,gate0.json}`, `ai/base/checkpoints/tiny_cnn.pt`.
 - **Open failures:** None.
 - **Next action:** Await user approval before starting Gate 1 (wavelength-conditioned tokenizer + ViT on Salinas and Indian Pines).
+
+### 2026-12-26 — `gate1: shared SpectralViT on Salinas (204) and Indian Pines (200) -- pass`
+- **Last completed task:** Gate 1 T3 (`ai/base/scripts/run_gate1.py`) -> `ai/base/results/gate1.json`.
+- **Saved outputs (read metrics from JSON only):** `ai/base/results/gate1.json`, `ai/base/checkpoints/spectral_vit.pt`.
+- **Open failures:** None.
+- **Next action:** Await user approval before starting Gate 3a (SAR pipeline on MDAS).

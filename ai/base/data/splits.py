@@ -61,8 +61,16 @@ def per_class_spatial_split(
         cand_train = cls_idx_sorted[:k]
         cand_test = cls_idx_sorted[k:]
 
-        train_keep = cand_train[np.abs(coords_arr[cand_train, 1] - boundary_col) > buffer_cols]
-        test_keep = cand_test[np.abs(coords_arr[cand_test, 1] - boundary_col) > buffer_cols]
+        if buffer_cols > 0:
+            train_keep = cand_train[
+                np.abs(coords_arr[cand_train, 1] - boundary_col) > buffer_cols
+            ]
+            test_keep = cand_test[
+                np.abs(coords_arr[cand_test, 1] - boundary_col) > buffer_cols
+            ]
+        else:
+            train_keep = cand_train
+            test_keep = cand_test
 
         train_list.extend(train_keep.tolist())
         test_list.extend(test_keep.tolist())
