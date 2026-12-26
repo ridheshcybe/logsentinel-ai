@@ -1,0 +1,49 @@
+{
+  "overfit": {
+    "passed": true,
+    "evidence": {
+      "check": "overfit",
+      "status": "PASS",
+      "passed": true,
+      "seed": 42,
+      "n_samples": 200,
+      "steps": 300,
+      "threshold": 0.95,
+      "train_acc": 1.0
+    }
+  },
+  "shuffle": {
+    "passed": true,
+    "evidence": {
+      "check": "shuffle",
+      "status": "PASS",
+      "passed": true,
+      "seed": 42,
+      "steps": 100,
+      "chance_acc": 0.0625,
+      "majority_class_freq": 0.242095651181372,
+      "test_macro_f1": 0.024363628009557065,
+      "max_test_acc_delta": 0.05,
+      "max_test_macro_f1": 0.15,
+      "train_acc_shuffled": 0.21742095053195953,
+      "test_acc": 0.24209564924240112
+    }
+  },
+  "leakage": {
+    "passed": true,
+    "evidence": {
+      "check": "leakage",
+      "status": "PASS",
+      "passed": true,
+      "buffer_cols": 9,
+      "patch_size": 9,
+      "n_train": 30802,
+      "n_test": 8761,
+      "shared_patch_pixels": 0,
+      "classes_covered": 16
+    }
+  },
+  "baseline_oa": 0.7202374158201119,
+  "cnn_oa": 0.73404860496521,
+  "all_passed": true
+}

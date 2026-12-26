@@ -1,0 +1,27 @@
+# SentinelFusion Checkpoint Log
+
+## Rules for Every Session
+- Read `docs/CHECKPOINT.md` first. Append one entry when you finish a step.
+- One step per session. Never edit more than three files without a checkpoint.
+- Every number you report must be written to `results/*.json` by the code that produced it.
+- Never type a metric into a doc or table by hand. Read it from `results/`.
+- If a test fails, stop and report the failure. Do not tune to make it pass.
+
+## Commit Message Format
+`gate0(<step>): <what changed> -- <pass/fail>`
+
+## Checkpoints
+
+### 2026-12-25 — `gate0(skeleton): create project skeleton -- pass`
+- Created `ai/sf_base/{__init__.py, tokenizer.py, encoder.py, heads.py, data.py}` (placeholders only, no model code).
+- Created `ai/gates/gate0_salinas.py` (placeholder only).
+- Created `ai/configs/gate0.yaml` (placeholder only).
+- Created `results/` directory.
+- Created `docs/CHECKPOINT.md`.
+
+### 2026-12-26 — `gate0: complete T1-T5 on real Salinas (mps) -- pass`
+- **Last completed task:** T5 (`ai/base/scripts/run_gate0.py`) -> `ai/base/results/gate0.json` (`all_passed: true`).
+- **Runnable files:** `ai/base/data/salinas.py`, `ai/base/data/splits.py`, `ai/base/baseline.py`, `ai/base/device.py`, `ai/base/models/tiny_cnn.py`, `ai/base/sanity.py`, `ai/base/scripts/run_gate0.py`.
+- **Saved outputs (read metrics from JSON only):** `ai/base/results/{salinas_split.png,baseline.json,overfit.json,shuffle.json,leakage.json,gate0.json}`, `ai/base/checkpoints/tiny_cnn.pt`.
+- **Open failures:** None.
+- **Next action:** Await user approval before starting Gate 1 (wavelength-conditioned tokenizer + ViT on Salinas and Indian Pines).
