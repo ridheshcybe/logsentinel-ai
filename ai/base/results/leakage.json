@@ -1,0 +1,11 @@
+{
+  "check": "leakage",
+  "status": "PASS",
+  "passed": true,
+  "buffer_cols": 9,
+  "patch_size": 9,
+  "n_train": 30802,
+  "n_test": 8761,
+  "shared_patch_pixels": 0,
+  "classes_covered": 16
+}

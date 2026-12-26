@@ -1,0 +1,14 @@
+{
+  "check": "shuffle",
+  "status": "PASS",
+  "passed": true,
+  "seed": 42,
+  "steps": 100,
+  "chance_acc": 0.0625,
+  "majority_class_freq": 0.242095651181372,
+  "test_macro_f1": 0.024363628009557065,
+  "max_test_acc_delta": 0.05,
+  "max_test_macro_f1": 0.15,
+  "train_acc_shuffled": 0.21742095053195953,
+  "test_acc": 0.24209564924240112
+}
