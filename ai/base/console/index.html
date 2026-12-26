@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelFusion Console</title>
+  <style>
+    :root { --bg:#0b1220; --panel:#111a2e; --border:#24324d; --text:#e2e8f0; --muted:#94a3b8; --ok:#22c55e; --accent:#38bdf8; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:18px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:20px; letter-spacing:0.4px; }
+    .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(34,197,94,.15); color:var(--ok); border:1px solid rgba(34,197,94,.35); }
+    main { max-width:1180px; margin:0 auto; padding:24px; display:grid; gap:20px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .card h2 { margin:0 0 10px; font-size:15px; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:500; }
+    .plots { display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:16px; }
+    img { width:100%; border-radius:8px; border:1px solid var(--border); background:#fff; }
+    .controls { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:12px; }
+    input[type="number"] { background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; width:110px; }
+    button { background:var(--accent); color:#0b1220; border:none; border-radius:6px; padding:7px 14px; font-weight:600; cursor:pointer; }
+    pre { margin:0; padding:12px; border-radius:8px; background:#080e1a; border:1px solid var(--border); font-size:12px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SentinelFusion — Multimodal EO/SAR Console</h1>
+    <span class="badge" id="status">LOADING...</span>
+  </header>
+  <main>
+    <div class="grid" id="cards"></div>
+
+    <div class="card">
+      <h2>Live Augsburg Fusion Inference (Real Checkpoint)</h2>
+      <div class="controls">
+        <label>Test Pixel Index: <input id="pxIdx" type="number" min="0" max="77532" value="0" /></label>
+        <label><input id="optCloud" type="checkbox" /> Optical Occluded (Cloud)</label>
+        <label><input id="sarDrop" type="checkbox" /> SAR Dropped</label>
+        <button id="runBtn">Run Inference</button>
+      </div>
+      <pre id="inferOut">Click "Run Inference" to query /api/infer.</pre>
+    </div>
+
+    <div class="plots">
+      <div class="card">
+        <h2>Cloud Robustness Curve (Augsburg)</h2>
+        <img src="/api/plot/cloud_robustness.png" alt="Cloud Robustness" />
+      </div>
+      <div class="card">
+        <h2>Per-Class Spatial Split (Salinas)</h2>
+        <img src="/api/plot/salinas_split.png" alt="Salinas Split" />
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function fmt(x) { return typeof x === 'number' ? x.toFixed(4) : String(x); }
+
+    async function loadDashboard() {
+      const res = await fetch('/api/results');
+      const data = await res.json();
+      const cards = document.getElementById('cards');
+      const g0 = data.gate0, g1 = data.gate1, g3a = data.gate3a, g3c = data.gate3c;
+
+      document.getElementById('status').textContent = (g0 && g0.all_passed) ? 'GATE 0 PASSED · LIVE API' : 'LIVE API';
+
+      cards.innerHTML = `
+        <div class="card"><h2>Gate 0 — Salinas Trust</h2><table>
+          <tr><th>Overfit</th><td>${g0?.overfit?.passed ? 'PASS' : 'FAIL'} (${fmt(g0?.overfit?.evidence?.train_acc)})</td></tr>
+          <tr><th>Shuffle</th><td>${g0?.shuffle?.passed ? 'PASS' : 'FAIL'} (F1 ${fmt(g0?.shuffle?.evidence?.test_macro_f1)})</td></tr>
+          <tr><th>Leakage</th><td>${g0?.leakage?.passed ? 'PASS' : 'FAIL'} (shared ${g0?.leakage?.evidence?.shared_patch_pixels})</td></tr>
+          <tr><th>SVC / CNN OA</th><td>${fmt(g0?.baseline_oa)} / ${fmt(g0?.cnn_oa)}</td></tr>
+        </table></div>
+        <div class="card"><h2>Gate 1 — Shared SpectralViT</h2><table>
+          <tr><th>Salinas (204)</th><td>OA ${fmt(g1?.salinas?.test_oa)} · F1 ${fmt(g1?.salinas?.test_macro_f1)}</td></tr>
+          <tr><th>Indian Pines (200)</th><td>OA ${fmt(g1?.indian_pines?.test_oa)} · F1 ${fmt(g1?.indian_pines?.test_macro_f1)}</td></tr>
+        </table></div>
+        <div class="card"><h2>Gate 3a — Augsburg SAR</h2><table>
+          <tr><th>Train OA</th><td>${fmt(g3a?.sar_train_oa)}</td></tr>
+          <tr><th>Test OA</th><td>${fmt(g3a?.sar_test_oa)}</td></tr>
+          <tr><th>Macro-F1</th><td>${fmt(g3a?.sar_test_macro_f1)}</td></tr>
+        </table></div>
+        <div class="card"><h2>Gate 3c — Fusion & Calibration</h2><table>
+          <tr><th>0% Cloud OA</th><td>${fmt(g3c?.cloud_robustness_curve?.[0]?.oa)}</td></tr>
+          <tr><th>100% Cloud OA</th><td>${fmt(g3c?.cloud_robustness_curve?.[4]?.oa)}</td></tr>
+          <tr><th>ECE (before/after)</th><td>${fmt(g3c?.ece_before)} / ${fmt(g3c?.ece_after)}</td></tr>
+        </table></div>
+      `;
+    }
+
+    document.getElementById('runBtn').addEventListener('click', async () => {
+      const out = document.getElementById('inferOut');
+      out.textContent = 'Running inference on device...';
+      const resp = await fetch('/api/infer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pixel_idx: Number(document.getElementById('pxIdx').value),
+          opt_occluded: document.getElementById('optCloud').checked,
+          sar_occluded: document.getElementById('sarDrop').checked,
+        }),
+      });
+      out.textContent = JSON.stringify(await resp.json(), null, 2);
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

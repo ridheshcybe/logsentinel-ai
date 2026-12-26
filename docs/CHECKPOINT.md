@@ -37,3 +37,9 @@
 - **Saved outputs (read metrics from JSON only):** `ai/base/results/{gate3a.json,gate3c.json,cloud_robustness.png}`, `ai/base/checkpoints/fusion_augsburg.pt`.
 - **Open failures:** None (naive cross-modal FFT co-registration on speckled raw SAR vs HSI reported `passed=False` honestly; benchmark arrays are pre-aligned on `332x485`).
 - **Next action:** Ready for **Ship** phase (backend + console using real API / Pune AOI ingest) when approved.
+
+### 2026-12-26 — `ship: real backend API and live SentinelFusion console -- pass`
+- **Runnable server:** `PYTHONPATH=. /usr/local/bin/python3.11 ai/base/api/server.py` -> `http://127.0.0.1:8000`.
+- **Files:** `ai/base/api/server.py`, `ai/base/console/index.html`, `ai/base/tests/test_api.py`.
+- **Endpoints:** `GET /`, `GET /api/health`, `GET /api/results`, `GET /api/plot/<name>.png`, `POST /api/infer` (real `fusion_augsburg.pt` checkpoint + temperature scaling).
+- **Open failures:** None.
