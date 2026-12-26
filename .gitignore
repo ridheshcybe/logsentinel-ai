@@ -1,0 +1,8 @@
+*.mat
+ai/base/data/raw/
+sf/data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+._*
+.DS_Store
