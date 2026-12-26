@@ -14,6 +14,7 @@ import torch
 from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.preprocessing import StandardScaler
 
+from ai.base.data.pune_ingest import PUNE_RAW_DIR, PUNE_RESULTS_PATH, render_false_color_png
 from ai.base.data.sar import linear_to_db, standardize_sar_db
 from ai.base.data.wavelengths import normalize_wavelengths
 from ai.base.device import get_device
@@ -152,6 +153,27 @@ class SentinelHandler(BaseHTTPRequestHandler):
 
         if self.path == "/api/results":
             self._send_json(load_all_results())
+            return
+
+        if self.path == "/api/pune":
+            if PUNE_RESULTS_PATH.is_file():
+                self._send_json(json.loads(PUNE_RESULTS_PATH.read_text(encoding="utf-8")))
+            else:
+                self._send_json({"error": "pune results not found"}, status=404)
+            return
+
+        if self.path.startswith("/api/pune/") and self.path.endswith("/overlay.png"):
+            aoi_id = self.path[len("/api/pune/") : -len("/overlay.png")]
+            tif_path = PUNE_RAW_DIR / aoi_id / "s2_l2a.tif"
+            if "/" not in aoi_id and ".." not in aoi_id and tif_path.is_file():
+                body = render_false_color_png(tif_path)
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            self._send_json({"error": "pune overlay not found"}, status=404)
             return
 
         if self.path.startswith("/api/plot/"):

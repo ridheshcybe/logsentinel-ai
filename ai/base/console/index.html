@@ -54,6 +54,12 @@
         <img src="/api/plot/salinas_split.png" alt="Salinas Split" />
       </div>
     </div>
+
+    <div class="card">
+      <h2>Pune AOIs — Real Copernicus Sentinel-2 L2A (10m)</h2>
+      <div id="puneNote" style="font-size:12px; color:#f59e0b; margin-bottom:12px;"></div>
+      <div class="grid" id="puneGrid"></div>
+    </div>
   </main>
 
   <script>
@@ -106,7 +112,33 @@
       out.textContent = JSON.stringify(await resp.json(), null, 2);
     });
 
+    async function loadPune() {
+      const resp = await fetch('/api/pune');
+      if (!resp.ok) return;
+      const pune = await resp.json();
+      document.getElementById('puneNote').textContent =
+        `Spectral adapter honesty: ${pune.spectral_mapping.note}`;
+      const grid = document.getElementById('puneGrid');
+      grid.innerHTML = (pune.aois || []).map(a => {
+        if (a.status !== 'ingested') {
+          return `<div class="card"><h2>${a.name}</h2><p style="font-size:13px;color:#94a3b8;">Skipped: ${a.skip_reason}</p></div>`;
+        }
+        const inf = a.inference;
+        return `<div class="card">
+          <h2>${a.name}</h2>
+          <img src="/api/pune/${a.aoi_id}/overlay.png" alt="${a.aoi_id}" style="margin-bottom:8px;" />
+          <table>
+            <tr><th>Date / Cloud</th><td>${a.date} · ${a.cloud_cover.toFixed(2)}%</td></tr>
+            <tr><th>CRS</th><td>${a.crs}</td></tr>
+            <tr><th>Measured / Imputed</th><td>${inf.spectral_mapping.measured_count} measured / ${inf.spectral_mapping.imputed_count} imputed</td></tr>
+            <tr><th>Mean Confidence</th><td>${fmt(inf.mean_confidence)} (class ${inf.top_class})</td></tr>
+          </table>
+        </div>`;
+      }).join('');
+    }
+
     loadDashboard();
+    loadPune();
   </script>
 </body>
 </html>

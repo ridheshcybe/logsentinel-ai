@@ -24,12 +24,24 @@
 - **Runnable files:** `ai/base/data/salinas.py`, `ai/base/data/splits.py`, `ai/base/baseline.py`, `ai/base/device.py`, `ai/base/models/tiny_cnn.py`, `ai/base/sanity.py`, `ai/base/scripts/run_gate0.py`.
 - **Saved outputs (read metrics from JSON only):** `ai/base/results/{salinas_split.png,baseline.json,overfit.json,shuffle.json,leakage.json,gate0.json}`, `ai/base/checkpoints/tiny_cnn.pt`.
 - **Open failures:** None.
+
+### 2026-12-26 — `ship: Pune AOI Copernicus S2 L2A ingest, S2 adapter, and overlay API -- pass`
+- **Data (gitignored GeoTIFFs):** 5 real Copernicus Sentinel-2 L2A AOIs (`2024-11-19`, `0.00%` cloud, 10m, B02/B03/B04/B08) under `ai/base/data/raw/pune/<aoi_id>/`.
+- **Files:** `ai/base/models/s2_adapter.py`, `ai/base/data/pune_ingest.py`, `ai/base/results/pune.json`, updated `ai/base/api/server.py`, `ai/base/console/index.html`, `ai/base/tests/test_api.py`.
+- **Endpoints added:** `GET /api/pune`, `GET /api/pune/<aoi_id>/overlay.png`.
+- **Honesty:** Explicitly reports `4 measured / 200 imputed` spectral positions in both JSON and console.
 - **Next action:** Await user approval before starting Gate 1 (wavelength-conditioned tokenizer + ViT on Salinas and Indian Pines).
 
 ### 2026-12-26 — `gate1: shared SpectralViT on Salinas (204) and Indian Pines (200) -- pass`
 - **Last completed task:** Gate 1 T3 (`ai/base/scripts/run_gate1.py`) -> `ai/base/results/gate1.json`.
 - **Saved outputs (read metrics from JSON only):** `ai/base/results/gate1.json`, `ai/base/checkpoints/spectral_vit.pt`.
 - **Open failures:** None.
+
+### 2026-12-26 — `ship: Pune AOI Copernicus S2 L2A ingest, S2 adapter, and overlay API -- pass`
+- **Data (gitignored GeoTIFFs):** 5 real Copernicus Sentinel-2 L2A AOIs (`2024-11-19`, `0.00%` cloud, 10m, B02/B03/B04/B08) under `ai/base/data/raw/pune/<aoi_id>/`.
+- **Files:** `ai/base/models/s2_adapter.py`, `ai/base/data/pune_ingest.py`, `ai/base/results/pune.json`, updated `ai/base/api/server.py`, `ai/base/console/index.html`, `ai/base/tests/test_api.py`.
+- **Endpoints added:** `GET /api/pune`, `GET /api/pune/<aoi_id>/overlay.png`.
+- **Honesty:** Explicitly reports `4 measured / 200 imputed` spectral positions in both JSON and console.
 - **Next action:** Await user approval before starting Gate 3a (SAR pipeline on MDAS).
 
 ### 2026-12-26 — `gate3a + gate3c: Augsburg SAR+HSI baseline, fusion, calibration, cloud curve -- pass`
@@ -43,3 +55,9 @@
 - **Files:** `ai/base/api/server.py`, `ai/base/console/index.html`, `ai/base/tests/test_api.py`.
 - **Endpoints:** `GET /`, `GET /api/health`, `GET /api/results`, `GET /api/plot/<name>.png`, `POST /api/infer` (real `fusion_augsburg.pt` checkpoint + temperature scaling).
 - **Open failures:** None.
+
+### 2026-12-26 — `ship: Pune AOI Copernicus S2 L2A ingest, S2 adapter, and overlay API -- pass`
+- **Data (gitignored GeoTIFFs):** 5 real Copernicus Sentinel-2 L2A AOIs (`2024-11-19`, `0.00%` cloud, 10m, B02/B03/B04/B08) under `ai/base/data/raw/pune/<aoi_id>/`.
+- **Files:** `ai/base/models/s2_adapter.py`, `ai/base/data/pune_ingest.py`, `ai/base/results/pune.json`, updated `ai/base/api/server.py`, `ai/base/console/index.html`, `ai/base/tests/test_api.py`.
+- **Endpoints added:** `GET /api/pune`, `GET /api/pune/<aoi_id>/overlay.png`.
+- **Honesty:** Explicitly reports `4 measured / 200 imputed` spectral positions in both JSON and console.

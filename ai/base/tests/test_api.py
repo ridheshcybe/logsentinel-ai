@@ -34,6 +34,17 @@ def test_api_endpoints_and_live_inference() -> None:
             assert r.status == 200
             assert len(r.read()) > 1000
 
+        with urllib.request.urlopen(f"{base}/api/pune") as r:
+            pune = json.loads(r.read().decode("utf-8"))
+            assert pune["spectral_mapping"]["measured_count"] == 4
+            assert pune["spectral_mapping"]["imputed_count"] == 200
+            ingested = [a for a in pune["aois"] if a["status"] == "ingested"]
+            if ingested:
+                aoi_id = ingested[0]["aoi_id"]
+                with urllib.request.urlopen(f"{base}/api/pune/{aoi_id}/overlay.png") as pr:
+                    assert pr.status == 200
+                    assert len(pr.read()) > 500
+
         req = urllib.request.Request(
             f"{base}/api/infer",
             data=json.dumps({"pixel_idx": 0, "opt_occluded": True, "sar_occluded": False}).encode(),
