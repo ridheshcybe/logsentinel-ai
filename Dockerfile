@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Install CPU-only PyTorch to keep image compact on Hugging Face Spaces / free VMs
 RUN pip install --no-cache-dir torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu && \
     pip install --no-cache-dir numpy==2.1.3 scipy==1.16.0 scikit-learn==1.7.0 \
-    matplotlib==3.10.3 tqdm==4.67.1 rasterio python-pptx
+    matplotlib==3.10.3 tqdm==4.67.1 rasterio requests pillow python-pptx
 
 COPY ai ./ai
 COPY docs ./docs

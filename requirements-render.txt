@@ -6,3 +6,5 @@ scikit-learn==1.7.0
 matplotlib==3.10.3
 tqdm==4.67.1
 rasterio
+requests
+pillow
