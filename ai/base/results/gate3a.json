@@ -1,0 +1,27 @@
+{
+  "dataset": "augsburg",
+  "seed": 42,
+  "sar_shape": [
+    332,
+    485,
+    4
+  ],
+  "hsi_shape": [
+    332,
+    485,
+    180
+  ],
+  "num_classes": 7,
+  "n_train": 761,
+  "n_test": 77533,
+  "coregistration": {
+    "passed": false,
+    "dy": 99.0,
+    "dx": -49.0,
+    "shift_px": 110.46266337545913,
+    "max_shift_px": 1.0
+  },
+  "sar_train_oa": 0.8528252299605782,
+  "sar_test_oa": 0.821056840313157,
+  "sar_test_macro_f1": 0.443177594394918
+}
