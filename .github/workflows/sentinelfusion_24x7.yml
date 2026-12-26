@@ -1,0 +1,53 @@
+name: SentinelFusion 24/7 Threat Scanner
+
+on:
+  schedule:
+    # Runs every 30 minutes, 24/7, free with zero SSH and zero credit card
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-archive:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+      SF_RETENTION_DAYS: "95"
+      SF_ARCHIVE_DIR: ai/base/results/threat_archives
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run headless threat scanner + news lookup + ZIP archiver
+        run: python ai/base/scripts/run_cloud_scan.py
+
+      - name: Upload threat evidence ZIP bundles (90-day / 3-month retention)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinelfusion-threat-zips-${{ github.run_number }}
+          path: |
+            ai/base/results/threat_archives/*.zip
+            ai/base/results/analyst_queue.json
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Persist updated threat queue & ZIP archives to repository [skip ci]
+        run: |
+          git config user.name "sentinelfusion-bot"
+          git config user.email "sentinelfusion-bot@users.noreply.github.com"
+          git add -f ai/base/results/threat_archives/*.zip ai/base/results/analyst_queue.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(scanner): archive threat ZIPs & update queue [skip ci]"
+            git push
+          else
+            echo "No new threat ZIP archives to commit."
+          fi

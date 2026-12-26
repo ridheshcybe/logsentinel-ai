@@ -1,0 +1,2133 @@
+[
+  {
+    "mission_id": "SF-M-892704",
+    "created_at": "2026-12-26T11:18:12+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:18:12+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 2.3112909984774888,
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:18:12+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 2.3112909984774888,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-892704] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:18:12+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:18:12+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-634720",
+    "created_at": "2026-12-26T11:30:34+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:30:34+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 16.125959002238233,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 16.13 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:30:34+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 16.125959002238233,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-634720] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:30:34+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:30:34+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-714821",
+    "created_at": "2026-12-26T11:31:54+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:31:54+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 38.61683400464244,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 38.62 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:31:54+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 38.61683400464244,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-714821] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:31:54+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:31:54+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-810566",
+    "created_at": "2026-12-26T11:33:30+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "OPERATE",
+    "current_stage_index": 2,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:33:30+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.5264920592308044,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": -0.07964420318603516,
+          "sar": 0.5222427514381707,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 290.6346659947303,
+        "ai_narrative": "The model classified this pixel as Class 7 with 52.6% calibrated confidence (ESCALATE) in 290.63 ms. SAR attention (0.522) contributed more than optical (-0.080) \u2014 suggestive attention, not causal evidence. Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, smoke, uav).",
+        "nlp": {
+          "text": "UAV activity near Lohegaon airbase runway under smoke and haze",
+          "token_count": 10,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "smoke",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 2,
+            "general_recon": 1
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.95,
+          "embedding_id": "5994ae3afa03d23c",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "COMPLETE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "Dual-modality EO+SAR fusion active",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:33:33+00:00"
+      },
+      "OPERATE": {
+        "status": "ACTIVE",
+        "active_sensors": "Dual-modality EO+SAR fusion active",
+        "opt_occluded": false,
+        "sar_occluded": false,
+        "edge_latency_ms": 290.6346659947303,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1",
+        "timestamp": "2026-12-26T11:33:36+00:00"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-810566] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.526, T=0.919) | Sensor posture: Dual-modality EO+SAR fusion active.",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:33:30+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:33:33+00:00",
+        "note": "Advanced from DETECT"
+      },
+      {
+        "stage": "OPERATE",
+        "at": "2026-12-26T11:33:36+00:00",
+        "note": "Advanced from PLAN"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-811961",
+    "created_at": "2026-12-26T11:50:11+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:50:11+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 30.32037500088336,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 30.32 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:50:11+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 30.32037500088336,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-811961] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:50:11+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:50:11+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-820475",
+    "created_at": "2026-12-26T11:50:20+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:50:20+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 22.437333995185327,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 22.44 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.81,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 22.437333995185327,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-820475] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:50:20+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-881341",
+    "created_at": "2026-12-26T11:51:21+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:51:21+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 29.710666996834334,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 29.71 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:51:21+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 29.710666996834334,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-881341] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:51:21+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:51:21+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-886880",
+    "created_at": "2026-12-26T11:51:26+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:51:26+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 34.47112499998184,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 34.47 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.81,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 34.47112499998184,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-886880] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:51:26+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-069017",
+    "created_at": "2026-12-26T11:54:29+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:54:29+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 17.217250002431683,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 17.22 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:54:29+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 17.217250002431683,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-069017] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:54:29+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:54:29+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-074389",
+    "created_at": "2026-12-26T11:54:34+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:54:34+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 43.71691699634539,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 43.72 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.81,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 43.71691699634539,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-074389] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:54:34+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-159429",
+    "created_at": "2026-12-26T11:55:59+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:55:59+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 271.25612500094576,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 271.26 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.81,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 271.25612500094576,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-159429] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:55:59+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-259083",
+    "created_at": "2026-12-26T11:57:39+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:57:39+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 18.96166700316826,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 18.96 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T11:57:39+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 18.96166700316826,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-259083] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:57:39+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T11:57:39+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-266970",
+    "created_at": "2026-12-26T11:57:46+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T11:57:46+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 11.373209003068041,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 11.37 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.81,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 11.373209003068041,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-266970] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T11:57:46+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-604332",
+    "created_at": "2026-12-26T12:03:24+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:03:24+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 19.376666998141445,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 19.38 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T12:03:24+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 19.376666998141445,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-604332] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:03:24+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T12:03:24+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-610365",
+    "created_at": "2026-12-26T12:03:30+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:03:30+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 10.66187499964144,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 10.66 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.81,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 10.66187499964144,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-610365] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:03:30+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-877991",
+    "created_at": "2026-12-26T12:07:57+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:07:57+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 31.998708000173792,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 32.00 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T12:07:57+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 31.998708000173792,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-877991] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:07:57+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T12:07:57+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-884595",
+    "created_at": "2026-12-26T12:08:04+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:08:04+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 9.688208003353793,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 9.69 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.81,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 9.688208003353793,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-884595] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:08:04+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-408800",
+    "created_at": "2026-12-26T12:33:28+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:33:28+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 23.975374999281485,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 23.98 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T12:33:28+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 23.975374999281485,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-408800] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:33:28+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T12:33:28+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-415279",
+    "created_at": "2026-12-26T12:33:35+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:33:35+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 25.1710410011583,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 25.17 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.77,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 25.1710410011583,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-415279] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:33:35+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-360617",
+    "created_at": "2026-12-26T12:49:20+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:49:20+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 12.80120899900794,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 12.80 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T12:49:20+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 12.80120899900794,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-360617] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:49:20+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T12:49:20+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-366129",
+    "created_at": "2026-12-26T12:49:26+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T12:49:26+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 5.200667001190595,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 5.20 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.77,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 5.200667001190595,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-366129] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T12:49:26+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-464602",
+    "created_at": "2026-12-26T14:31:04+00:00",
+    "aoi_id": "pune_lohegaon",
+    "current_stage": "PLAN",
+    "current_stage_index": 1,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T14:31:04+00:00",
+        "status": "COMPLETE",
+        "triage_action": "ESCALATE",
+        "confidence": 0.6061362624168396,
+        "pred_class": 7,
+        "conformal_set": [
+          7
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": 0.6050049313344061,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 12.070625001797453,
+        "ai_narrative": "The model classified this pixel as Class 7 with 60.6% calibrated confidence (ESCALATE) in 12.07 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as air_activity (HIGH severity; matched terms: airbase, runway, uav).",
+        "nlp": {
+          "text": "UAV near Lohegaon airbase runway",
+          "token_count": 5,
+          "threat_category": "air_activity",
+          "severity": "HIGH",
+          "matched_terms": [
+            "airbase",
+            "runway",
+            "uav"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 3,
+            "infrastructure_change": 0,
+            "weather_occlusion": 0,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_lohegaon",
+          "nlp_confidence": 0.93,
+          "embedding_id": "4d7de2592e2337a3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "ACTIVE",
+        "course_of_action": "Verify air_activity signature at pune_lohegaon via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true,
+        "timestamp": "2026-12-26T14:31:04+00:00"
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 12.070625001797453,
+        "telemetry": "Pixel #0 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-464602] \u2014 AOI pune_lohegaon | Threat: air_activity (HIGH) | Model triage: ESCALATE (conf 0.606, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T14:31:04+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      },
+      {
+        "stage": "PLAN",
+        "at": "2026-12-26T14:31:04+00:00",
+        "note": "Advanced from DETECT"
+      }
+    ]
+  },
+  {
+    "mission_id": "SF-M-472758",
+    "created_at": "2026-12-26T14:31:12+00:00",
+    "aoi_id": "pune_khadakwasla",
+    "current_stage": "DETECT",
+    "current_stage_index": 0,
+    "stages": {
+      "DETECT": {
+        "timestamp": "2026-12-26T14:31:12+00:00",
+        "status": "ACTIVE",
+        "triage_action": "ACCEPT",
+        "confidence": 0.8208276033401489,
+        "pred_class": 4,
+        "conformal_set": [
+          4
+        ],
+        "attention": {
+          "optical": 0.0,
+          "sar": -0.1126328706741333,
+          "label": "attention (suggestive, not causal)"
+        },
+        "latency_ms": 3.772750002099201,
+        "ai_narrative": "The model classified this pixel as Class 4 with 82.1% calibrated confidence (ACCEPT) in 3.77 ms. Optical was occluded by cloud, so the model relied on SAR radar (graceful fallback). Conformal 90% set contains 1 class(es): [4]. NLP context tagged this as weather_occlusion (HIGH severity; matched terms: cloud, dam, monsoon).",
+        "nlp": {
+          "text": "Heavy monsoon cloud cover obscuring Khadakwasla dam; optical feed lost.",
+          "token_count": 10,
+          "threat_category": "weather_occlusion",
+          "severity": "HIGH",
+          "matched_terms": [
+            "cloud",
+            "dam",
+            "monsoon"
+          ],
+          "category_scores": {
+            "armor/convoy": 0,
+            "air_activity": 0,
+            "infrastructure_change": 1,
+            "weather_occlusion": 2,
+            "general_recon": 0
+          },
+          "aoi_hint": "pune_khadakwasla",
+          "nlp_confidence": 0.77,
+          "embedding_id": "3acf9d4a2ffa11c3",
+          "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+        }
+      },
+      "PLAN": {
+        "status": "PENDING",
+        "course_of_action": "Verify weather_occlusion signature at pune_khadakwasla via persistent tasking",
+        "sensor_tasking": "SAR-primary active (optical occluded by cloud)",
+        "priority": "HIGH",
+        "human_approval_required": true
+      },
+      "OPERATE": {
+        "status": "PENDING",
+        "active_sensors": "SAR-primary active (optical occluded by cloud)",
+        "opt_occluded": true,
+        "sar_occluded": false,
+        "edge_latency_ms": 3.772750002099201,
+        "telemetry": "Pixel #12 tracked \u2022 conformal set size 1"
+      },
+      "EXTRACT": {
+        "status": "PENDING",
+        "corridor_status": "GREEN \u2014 Corridor clear",
+        "exfil_window": "T+00:15 to T+00:45 (simulated tactical window)",
+        "checklist": [
+          "Confirm SAR/EO target state before egress",
+          "Attach audit log hash to handoff packet",
+          "Verify soldier comms check-in"
+        ]
+      },
+      "REPORT": {
+        "status": "PENDING",
+        "summary": "AAR [SF-M-472758] \u2014 AOI pune_khadakwasla | Threat: weather_occlusion (HIGH) | Model triage: ACCEPT (conf 0.821, T=0.919) | Sensor posture: SAR-primary active (optical occluded by cloud).",
+        "caveats": [
+          "Calibration caveat: val->test shift degrades ECE/conformal coverage by 5-6 pts.",
+          "Attribution is suggestive attention, not causal evidence.",
+          "NLP analysis uses offline public/synthetic keywords, not classified OSINT."
+        ]
+      }
+    },
+    "history": [
+      {
+        "stage": "DETECT",
+        "at": "2026-12-26T14:31:12+00:00",
+        "note": "Created from live checkpoint inference + NLP"
+      }
+    ]
+  }
+]

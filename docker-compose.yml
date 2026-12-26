@@ -1,0 +1,35 @@
+services:
+  sentinelfusion:
+    build: .
+    container_name: sentinelfusion
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - SF_HOST=${SF_HOST:-0.0.0.0}
+      - SF_PORT=${SF_PORT:-8000}
+      - SF_BACKGROUND_SCAN=${SF_BACKGROUND_SCAN:-1}
+      - SF_RETENTION_DAYS=${SF_RETENTION_DAYS:-95}
+      - SF_S3_ENDPOINT=${SF_S3_ENDPOINT:-}
+      - SF_S3_BUCKET=${SF_S3_BUCKET:-}
+      - SF_S3_ACCESS_KEY=${SF_S3_ACCESS_KEY:-}
+      - SF_S3_SECRET_KEY=${SF_S3_SECRET_KEY:-}
+      - SF_S3_REGION=${SF_S3_REGION:-auto}
+    volumes:
+      - ./ai/base/results:/app/ai/base/results
+      - ./ai/base/checkpoints:/app/ai/base/checkpoints:ro
+      - ./ai/base/data/raw:/app/ai/base/data/raw:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: sentinelfusion-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    depends_on:
+      - sentinelfusion
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}

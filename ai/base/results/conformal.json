@@ -1,0 +1,45 @@
+{
+  "dataset": "augsburg",
+  "device": "mps",
+  "n_val": 153,
+  "n_test": 77533,
+  "temperature": 0.9190347790718079,
+  "results": [
+    {
+      "target_coverage": 0.8,
+      "empirical_coverage": 0.7394657758631809,
+      "gap": -0.06053422413681919,
+      "within_2pct": false,
+      "q_hat": 0.08668839186429977,
+      "mean_set_size": 0.785123753756465
+    },
+    {
+      "target_coverage": 0.85,
+      "empirical_coverage": 0.7809448879831814,
+      "gap": -0.06905511201681858,
+      "within_2pct": false,
+      "q_hat": 0.14609740674495697,
+      "mean_set_size": 0.840080997768692
+    },
+    {
+      "target_coverage": 0.9,
+      "empirical_coverage": 0.8508248100808687,
+      "gap": -0.04917518991913128,
+      "within_2pct": false,
+      "q_hat": 0.4432709813117981,
+      "mean_set_size": 0.9629061173951736
+    },
+    {
+      "target_coverage": 0.95,
+      "empirical_coverage": 0.8926908542169141,
+      "gap": -0.05730914578308588,
+      "within_2pct": false,
+      "q_hat": 0.7524746060371399,
+      "mean_set_size": 1.0806753253453367
+    }
+  ],
+  "all_within_2pct": false,
+  "plot": "ai/base/results/conformal_coverage.png",
+  "finding": "Temperature scaling and conformal prediction both assume exchangeability; the remote-sensing val->test shift violates it, degrading calibration by 5-6 points. We quantify this rather than tune it away, and treat cross-domain calibration as the central open problem.",
+  "caveat": "Distribution-free coverage holds under exchangeability; distribution shift can void the guarantee."
+}

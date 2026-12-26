@@ -7,3 +7,4 @@ __pycache__/
 .pytest_cache/
 ._*
 .DS_Store
+ai/base/results/threat_archives/

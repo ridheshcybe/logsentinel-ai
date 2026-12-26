@@ -1,0 +1,152 @@
+[
+  {
+    "event_id": "eonet:EONET_27375",
+    "source": "NASA EONET",
+    "title": "Prescribed Fire Rx Newton 0510, Newton, Texas",
+    "category": "Wildfires",
+    "severity": "MEDIUM",
+    "lat": 31.12416667,
+    "lon": -93.79166667,
+    "detected_at": "2026-12-26T12:06:21+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "The model classified this pixel as Class 7 with 52.6% calibrated confidence (ESCALATE) in 12.12 ms. SAR attention (0.522) contributed more than optical (-0.080) \u2014 suggestive attention, not causal evidence. Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as general_recon (LOW severity; matched terms: none).",
+    "nlp": {
+      "text": "Wildfires: Prescribed Fire Rx Newton 0510, Newton, Texas",
+      "token_count": 8,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "35ad6a1c75ebe6d3",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    }
+  },
+  {
+    "event_id": "eonet:EONET_27297",
+    "source": "NASA EONET",
+    "title": "Prescribed Fire TPR Texas Point RX, Jefferson, Texas",
+    "category": "Wildfires",
+    "severity": "MEDIUM",
+    "lat": 29.692123,
+    "lon": -93.939825,
+    "detected_at": "2026-12-26T12:06:21+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "The model classified this pixel as Class 7 with 52.6% calibrated confidence (ESCALATE) in 17.37 ms. SAR attention (0.522) contributed more than optical (-0.080) \u2014 suggestive attention, not causal evidence. Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as general_recon (LOW severity; matched terms: none).",
+    "nlp": {
+      "text": "Wildfires: Prescribed Fire TPR Texas Point RX, Jefferson, Texas",
+      "token_count": 9,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "69fee4537511182a",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    }
+  },
+  {
+    "event_id": "eonet:EONET_27298",
+    "source": "NASA EONET",
+    "title": "Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas",
+    "category": "Wildfires",
+    "severity": "MEDIUM",
+    "lat": 28.91415,
+    "lon": -95.566083,
+    "detected_at": "2026-12-26T12:06:21+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "The model classified this pixel as Class 7 with 52.6% calibrated confidence (ESCALATE) in 8.46 ms. SAR attention (0.522) contributed more than optical (-0.080) \u2014 suggestive attention, not causal evidence. Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as general_recon (LOW severity; matched terms: none).",
+    "nlp": {
+      "text": "Wildfires: Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas",
+      "token_count": 7,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "b41585455f9dae62",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    }
+  },
+  {
+    "event_id": "eonet:EONET_27299",
+    "source": "NASA EONET",
+    "title": "Prescribed Fire BRR Brood Pond RX, Matagorda, Texas",
+    "category": "Wildfires",
+    "severity": "MEDIUM",
+    "lat": 28.761167,
+    "lon": -95.822778,
+    "detected_at": "2026-12-26T12:06:21+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "The model classified this pixel as Class 7 with 52.6% calibrated confidence (ESCALATE) in 9.79 ms. SAR attention (0.522) contributed more than optical (-0.080) \u2014 suggestive attention, not causal evidence. Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as general_recon (LOW severity; matched terms: none).",
+    "nlp": {
+      "text": "Wildfires: Prescribed Fire BRR Brood Pond RX, Matagorda, Texas",
+      "token_count": 9,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "5a259859ef72a3e4",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    }
+  },
+  {
+    "event_id": "eonet:EONET_27300",
+    "source": "NASA EONET",
+    "title": "Prescribed Fire BRR Middle Bayou RX, Brazoria, Texas",
+    "category": "Wildfires",
+    "severity": "MEDIUM",
+    "lat": 29.098483,
+    "lon": -95.271117,
+    "detected_at": "2026-12-26T12:06:21+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "The model classified this pixel as Class 7 with 52.6% calibrated confidence (ESCALATE) in 11.54 ms. SAR attention (0.522) contributed more than optical (-0.080) \u2014 suggestive attention, not causal evidence. Conformal 90% set contains 1 class(es): [7]. NLP context tagged this as general_recon (LOW severity; matched terms: none).",
+    "nlp": {
+      "text": "Wildfires: Prescribed Fire BRR Middle Bayou RX, Brazoria, Texas",
+      "token_count": 9,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "7fc1a1e5de2592af",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    }
+  }
+]

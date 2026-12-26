@@ -1,0 +1,16 @@
+{
+  "check": "leakage",
+  "status": "PASS",
+  "passed": true,
+  "seed": 42,
+  "block_size": 16,
+  "grid_shape": [
+    511,
+    214
+  ],
+  "n_train": 27356,
+  "n_val": 13026,
+  "n_test": 13747,
+  "coordinate_overlap": false,
+  "eight_neighbor_crossing": false
+}

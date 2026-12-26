@@ -1,0 +1,45 @@
+{
+  "all_beats_passed": true,
+  "elapsed_seconds": 2.531203458995151,
+  "under_4_min": true,
+  "beats": {
+    "beat1_pune_s2": {
+      "passed": true,
+      "n_aois": 5,
+      "first_aoi": "pune_khadakwasla",
+      "overlay_bytes": 429062
+    },
+    "beat2_one_model_any_sensor": {
+      "passed": true,
+      "results_keys": [
+        "attribution",
+        "baseline",
+        "calibration",
+        "change",
+        "conformal",
+        "fewshot",
+        "gate0",
+        "gate1",
+        "gate2",
+        "gate3a",
+        "gate3c",
+        "ondevice",
+        "spectral_vit_latency",
+        "stage",
+        "text_fusion"
+      ]
+    },
+    "beat3_cloud_robustness": {
+      "passed": true,
+      "full_confidence": 0.5264920592308044,
+      "clouded_confidence": 0.6061362624168396,
+      "full_prob_sum": 1.0000000462750904,
+      "clouded_prob_sum": 1.0000000719737727
+    },
+    "beat4_console_triage": {
+      "passed": true,
+      "console_bytes": 26259,
+      "temperature": 0.9190347790718079
+    }
+  }
+}

@@ -12,8 +12,17 @@ from typing import Any
 RESULTS_DIR = Path("ai/base/results")
 TEMPLATE_PATH = Path("docs/paper_template.md")
 OUTPUT_PATH = Path("docs/paper_filled.md")
+IEEE_TEMPLATE_PATH = Path("docs/paper_ieee_template.tex")
+IEEE_OUTPUT_PATH = Path("docs/paper_ieee.tex")
 FIGURES_DIR = Path("docs/figures")
-COPY_FIGURES = ("salinas_split.png", "cloud_robustness.png")
+COPY_FIGURES = (
+    "salinas_split.png",
+    "cloud_robustness.png",
+    "reliability_diagram.png",
+    "conformal_coverage.png",
+    "attribution_overlay.png",
+    "change_triptych.png",
+)
 CALIBRATION_KEYS = {
     ("gate3c.json", "temperature"),
     ("gate3c.json", "ece_before"),
@@ -43,14 +52,17 @@ def _format_value(val: Any) -> str:
     if isinstance(val, bool):
         return str(val).lower()
     if isinstance(val, float):
-        return f"{val:.6f}"
+        return f"{val:.4f}"
     return str(val)
 
 
-def main() -> int:
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    cache: dict[str, Any] = {}
-    missing: list[str] = []
+def _fill_template(
+    template_path: Path,
+    output_path: Path,
+    cache: dict[str, Any],
+    missing: list[str],
+) -> None:
+    template = template_path.read_text(encoding="utf-8")
 
     def replace(match: re.Match[str]) -> str:
         filename = match.group(1).strip()
@@ -79,8 +91,17 @@ def main() -> int:
         return _format_value(val)
 
     filled = PLACEHOLDER_RE.sub(replace, template)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(filled, encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(filled, encoding="utf-8")
+
+
+def main() -> int:
+    cache: dict[str, Any] = {}
+    missing: list[str] = []
+
+    _fill_template(TEMPLATE_PATH, OUTPUT_PATH, cache, missing)
+    if IEEE_TEMPLATE_PATH.is_file():
+        _fill_template(IEEE_TEMPLATE_PATH, IEEE_OUTPUT_PATH, cache, missing)
 
     # Copy saved PNG figures only (never re-run training).
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
@@ -93,7 +114,7 @@ def main() -> int:
         else:
             missing.append(f"figure:{fname}")
 
-    print(f"Wrote {OUTPUT_PATH} and copied {len(copied)} figures to {FIGURES_DIR}")
+    print(f"Wrote {OUTPUT_PATH}, {IEEE_OUTPUT_PATH}, and copied {len(copied)} figures to {FIGURES_DIR}")
     if missing:
         print("MISSING KEYS/FIGURES:", file=sys.stderr)
         for item in missing:

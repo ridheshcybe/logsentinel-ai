@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sentinelfusion
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: PYTHONPATH=. python ai/base/api/server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: SF_HOST
+        value: "0.0.0.0"
+      - key: SF_RETENTION_DAYS
+        value: "95"

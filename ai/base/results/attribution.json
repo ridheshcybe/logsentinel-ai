@@ -1,0 +1,16 @@
+{
+  "dataset": "augsburg",
+  "n_samples": 256,
+  "label": "attention",
+  "mean_optical_attribution": 0.10963697731494904,
+  "mean_sar_attribution": 0.3437493145465851,
+  "cross_seed_stability_corr": 0.9980321807218772,
+  "sar_ablation_check": {
+    "optical_attr_with_sar": 0.10963697731494904,
+    "optical_attr_sar_ablated": 0.3338674306869507,
+    "attribution_shifts": true
+  },
+  "passed": true,
+  "plot": "ai/base/results/attribution_overlay.png",
+  "caveat": "Saliency/attribution is suggestive attention, not causal evidence."
+}

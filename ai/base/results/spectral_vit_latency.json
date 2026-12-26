@@ -1,0 +1,16 @@
+{
+  "checkpoint": "ai/base/checkpoints/spectral_vit.pt",
+  "device": "cpu",
+  "dtype": "float32",
+  "warmup_iters": 10,
+  "bench_iters": 100,
+  "salinas_204_bands": {
+    "median_ms": 0.5019579984946176,
+    "p95_ms": 0.5778541959443828
+  },
+  "indian_pines_200_bands": {
+    "median_ms": 0.500750003993744,
+    "p95_ms": 0.5479431525600376
+  },
+  "note": "Measured backbone.encode() forward pass for single-sample CPU latency; classifier head adds negligible overhead."
+}

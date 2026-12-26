@@ -1,0 +1,252 @@
+\documentclass[conference,twocolumn]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{SentinelFusion: Wavelength-Conditioned Optical--SAR Fusion with Auditable Calibration Under Distribution Shift}
+
+\author{\IEEEauthorblockN{SentinelFusion Research Group}
+\IEEEauthorblockA{Open Reproducible Prototype (Public Data, Unclassified)\\
+Every quantitative claim auto-populated from \texttt{ai/base/results/*.json}}}
+
+\maketitle
+
+\begin{abstract}
+Remote-sensing intelligence pipelines typically train separate, sensor-specific networks on unverified spatial splits and report uncalibrated logits. We present \textbf{SentinelFusion}, an open, reproducible, multimodal framework built around wavelength-conditioned Fourier tokenization, modality-dropout optical--SAR fusion, and an evidence-gated evaluation protocol in which every reported metric is generated automatically from saved JSON artifacts. Across two distinct checkpoints, we demonstrate: (1) a single shared Vision Transformer (\texttt{spectral\_vit.pt}) that classifies both 204-band Salinas (OA 0.7181, macro-F1 0.8098) and 200-band Indian Pines (OA 0.4658, macro-F1 0.4381) with zero per-sensor retraining at 0.5020\,ms and 0.5008\,ms median CPU latency; and (2) a modality-dropout fusion network (\texttt{fusion\_augsburg.pt}) achieving 0.8645 OA at 0\% cloud cover and degrading gracefully to 0.7989 OA under 100\% optical occlusion (SAR always on) at 0.6552\,ms median CPU latency. In a 3-seed ablation, modality dropout improves 100\%-cloud OA by 0.0086. Critically, we report a central open finding: \emph{temperature scaling and split-conformal prediction both assume exchangeability; the remote-sensing validation-to-test shift violates it, degrading calibration by 5--6 points.} We quantify this failure honestly alongside per-class support, raw SAR co-registration failure, few-shot variance, and real Copernicus Sentinel-2 L2A ingestion over Pune, India.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hyperspectral imagery, synthetic aperture radar, wavelength-conditioned transformer, modality dropout, uncertainty calibration, conformal prediction
+\end{IEEEkeywords}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 0.9cm,
+  box/.style={draw=black!75, rounded corners=3pt, fill=blue!5, minimum height=0.85cm, align=center, font=\footnotesize, inner sep=4pt},
+  sensor/.style={draw=black!70, rounded corners=2pt, fill=gray!8, minimum width=2.4cm, minimum height=0.52cm, align=center, font=\scriptsize},
+  head/.style={draw=black!75, rounded corners=3pt, fill=green!7, minimum width=2.2cm, minimum height=0.55cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!70}
+]
+  \node[sensor] (s2) {Sentinel-2 (4 bands)};
+  \node[sensor, below=0.18cm of s2] (sal) {Salinas (204 bands)};
+  \node[sensor, below=0.18cm of sal] (ip) {Indian Pines (200 bands)};
+  \node[sensor, below=0.18cm of ip] (sar) {SAR dB (2--4 pol)};
+
+  \node[box, right=1.0cm of sal, yshift=-0.2cm, minimum width=2.5cm] (tok) {Fourier Wavelength\\Tokenizer ($\phi(\lambda_c)$)};
+  \node[box, right=0.8cm of tok, minimum width=2.0cm] (vit) {Shared\\SpectralViT};
+  \node[box, right=0.8cm of sar, minimum width=2.2cm] (senc) {SAR dB MLP\\Encoder};
+  \node[box, right=0.9cm of vit, yshift=-0.45cm, fill=orange!10, minimum width=2.5cm] (fuse) {Modality-Dropout\\Gated Fusion ($\alpha$)};
+
+  \node[head, right=0.9cm of fuse, yshift=0.72cm] (cls) {Land-Cover Classifier};
+  \node[head, right=0.9cm of fuse] (cal) {Temp.\ Scaling \&\\Conformal Set};
+  \node[head, right=0.9cm of fuse, yshift=-0.72cm] (tri) {Triage + Audit Log\\(ACCEPT/ESCALATE/REJECT)};
+
+  \draw[arr] (s2.east) -- (tok.west);
+  \draw[arr] (sal.east) -- (tok.west);
+  \draw[arr] (ip.east) -- (tok.west);
+  \draw[arr] (tok.east) -- (vit.west);
+  \draw[arr] (sar.east) -- (senc.west);
+  \draw[arr] (vit.east) -- (fuse.west);
+  \draw[arr] (senc.east) -| (fuse.south);
+  \draw[arr] (fuse.east) -- (cls.west);
+  \draw[arr] (fuse.east) -- (cal.west);
+  \draw[arr] (fuse.east) -- (tri.west);
+\end{tikzpicture}
+\caption{SentinelFusion end-to-end architecture: heterogeneous optical and hyperspectral cubes map through a continuous Fourier wavelength tokenizer into a shared \texttt{SpectralViT} trunk, fused with SAR dB features via a modality-dropout gate into calibrated classification, conformal prediction sets, and operator triage.}
+\label{fig:arch}
+\end{figure*}
+
+\section{Introduction}
+Operational Earth observation requires fusing heterogeneous sensors—hyperspectral cubes, multispectral tiles, and synthetic aperture radar (SAR)—under adverse weather and tight edge compute budgets~\cite{li2022deep}. Conventional deep learning workflows suffer from four recurring failure modes: (i) \emph{sensor lock-in}, requiring separate backbones per band count; (ii) \emph{silent spatial leakage}, inflating accuracy when adjacent pixels enter both train and test splits; (iii) \emph{brittle optical dependence}, collapsing under cloud occlusion; and (iv) \emph{uncalibrated confidence}, producing overconfident predictions under distribution shift.
+
+SentinelFusion addresses these issues through a gate-based, honesty-first design (Fig.~\ref{fig:arch}). Before reporting any performance score, Gate~0 verifies learnability (overfit), non-leakage (per-class spatial split with a 9-pixel buffer), and chance behavior (shuffled labels). Downstream gates evaluate cross-sensor transfer (Gate~1), self-supervised masked spectral pretraining (Gate~2), SAR baseline and co-registration honesty (Gate~3a), modality-dropout fusion and cloud robustness (Gate~3c), reliability diagnostics (Gate~4), temporal change sanity on real Pune Sentinel-2 tiles (Gate~5), regularized few-shot adaptation (Gate~6), synthetic-caption text ablation (Gate~7), split-conformal coverage (Gate~8), dynamic INT8 quantization readiness (Gate~9), and cross-seed occlusion attention stability (Gate~10).
+
+\textbf{Explicit Non-Claims.} SentinelFusion is an unclassified TRL-3/4 prototype built on public data. We do \emph{not} claim battlefield prediction, state-of-the-art leaderboard scores, solved raw SAR--optical co-registration, or clean zero-shot transfer from 204-band airborne hyperspectral scenes to 4-band Sentinel-2 imagery.
+
+\section{Related Work}
+\textbf{Spectral and Wavelength-Conditioned Transformers.} Vision Transformers~\cite{dosovitskiy2021vit} and spectral transformers such as SpectralFormer~\cite{hong2022spectralformer} achieve strong classification on fixed-band hyperspectral benchmarks such as Salinas~\cite{salinas_ehu} (204 bands) and Indian Pines~\cite{baumgardner2015indianpines} (200 bands). Foundation approaches including SatMAE~\cite{cong2022satmae} and DOFA~\cite{xiong2024dofa} introduce multi-spectral pretraining and wavelength-conditioned dynamic weights. Our compact tokenizer applies continuous sinusoidal Fourier encodings over normalized wavelengths, enabling sub-millisecond CPU inference without per-sensor retraining.
+
+\textbf{Multimodal Optical--SAR Fusion.} Benchmarks such as Augsburg~\cite{hong2021multimodal} enable controlled evaluation of co-registered hyperspectral and SAR data~\cite{li2022deep}. Because raw cross-modal imagery is frequently occluded by clouds, modality dropout during training encourages graceful degradation when optical bands are absent.
+
+\textbf{Calibration and Conformal Prediction Under Shift.} Modern neural networks are routinely miscalibrated~\cite{niculescu2005predicting,guo2017calibration}. Post-hoc temperature scaling~\cite{guo2017calibration} rescales logits to minimize validation negative log-likelihood, while split-conformal prediction~\cite{vovk2005algorithmic,romano2020classification,angelopoulos2023conformal} provides finite-sample, distribution-free coverage guarantees under exchangeability. As shown by Tibshirani et al.~\cite{tibshirani2019conformal}, covariate and spatial shift break standard exchangeability guarantees—a phenomenon we measure directly on Augsburg.
+
+\section{Methodology}
+\subsection{Wavelength-Conditioned Tokenization}
+Given a pixel spectrum $\mathbf{x} \in \mathbb{R}^{C}$ with normalized center wavelengths $\boldsymbol{\lambda} \in [0,1]^{C}$, each band $c$ is encoded with $F$ sinusoidal Fourier frequencies $\omega_k = 2^k \pi$:
+\begin{equation}
+\begin{aligned}
+  \phi(\lambda_c) = \bigl[&\sin(\lambda_c \omega_0), \cos(\lambda_c \omega_0), \dots, \\
+  &\sin(\lambda_c \omega_{F-1}), \cos(\lambda_c \omega_{F-1})\bigr].
+\end{aligned}
+\end{equation}
+The concatenated pair $[x_c, \phi(\lambda_c)]$ is projected to dimension $d_{\text{model}}$ and queried by $T$ learnable latent tokens via cross-attention, yielding a fixed-shape $(B, T, d_{\text{model}})$ sequence regardless of input band count $C$.
+
+\subsection{Modality-Dropout Optical--SAR Fusion}
+Optical embeddings $\mathbf{h}_{\text{opt}}$ from \texttt{SpectralViT} and SAR dB embeddings $\mathbf{h}_{\text{sar}}$ from a two-layer MLP are masked with learnable missing-modality tokens during training (dropping optical with probability $p_{\text{opt}}=0.25$ or SAR with $p_{\text{sar}}=0.15$, never both). Gated fusion computes:
+\begin{equation}
+\begin{aligned}
+  \alpha &= \sigma\bigl(W_g [\mathbf{h}_{\text{opt}}; \mathbf{h}_{\text{sar}}] + b_g\bigr), \\
+  \mathbf{h}_{\text{fused}} &= \mathrm{LN}\bigl(\alpha \mathbf{h}_{\text{opt}} + (1 - \alpha)\mathbf{h}_{\text{sar}}\bigr).
+\end{aligned}
+\end{equation}
+
+\subsection{Temperature Scaling and Split-Conformal Prediction}
+Validation logits $\mathbf{z}$ are calibrated with a single scalar temperature $T > 0$~\cite{guo2017calibration} fit by minimizing validation cross-entropy. For target coverage $1-\alpha$, split-conformal calibration~\cite{angelopoulos2023conformal} computes nonconformity scores $s_i = 1 - p_i(y_i)$ on the validation set ($n_{\text{val}}$ samples), sets
+\begin{equation}
+  \hat{q} = \mathrm{Quantile}\!\left(\{s_i\}_{i=1}^{n_{\text{val}}},\; \frac{\lceil (n_{\text{val}}+1)(1-\alpha) \rceil}{n_{\text{val}}}\right),
+\end{equation}
+and outputs the prediction set $\mathcal{C}(\mathbf{x}) = \{y : p(y \mid \mathbf{x}) \ge 1 - \hat{q}\}$.
+
+\section{Experimental Protocol \& Gate 0 Trust}
+All primary experiments use seed \texttt{42}, \texttt{float32} precision, and device selection \texttt{cuda > mps > cpu}. On Salinas~\cite{salinas_ehu} (512$\times$217, 204 bands, 16 classes), we apply a per-class spatial holdout with a 9-pixel buffer zone. Table~\ref{tab:gate0} summarizes Gate~0 verification, and Fig.~\ref{fig:salinas_split} visualizes the spatial separation.
+
+\begin{table}[t]
+\centering
+\caption{Gate 0 Pipeline Verification on Salinas}
+\label{tab:gate0}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Check} & \textbf{Passed} & \textbf{Evidence (from \texttt{gate0.json})} \\
+\midrule
+Overfit (200 px) & true & train acc = 1.0000 \\
+Shuffle labels & true & macro-F1 = 0.0244 \\
+Spatial leakage & true & shared px = 0, classes = 16 \\
+RBF-SVM / CNN & --- & OA = 0.7202 / 0.7340 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{figures/salinas_split.png}
+  \caption{Salinas per-class spatial split with 9-pixel buffer (zero shared 9$\times$9 patch pixels).}
+  \label{fig:salinas_split}
+\end{figure}
+
+\section{Experimental Results}
+\subsection{Cross-Sensor Transfer \& Pretraining (Gates 1--2)}
+Table~\ref{tab:gate1} shows a single shared \texttt{spectral\_vit.pt} checkpoint classifying both 204-band Salinas and 200-band Indian Pines with zero per-sensor retraining and sub-millisecond single-sample CPU latency. In Gate~2, self-supervised masked spectral reconstruction (40\% masking, MSE 0.0304) improves linear-probe Salinas OA from 0.5439 (random init) to 0.6709 (+0.1270 OA gain).
+
+\begin{table}[t]
+\centering
+\caption{Shared \texttt{SpectralViT} (Gate 1) \& CPU Latency}
+\label{tab:gate1}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Bands} & \textbf{Test OA} & \textbf{Macro-F1} & \textbf{CPU Med (ms)} \\
+\midrule
+Salinas & 204 & 0.7181 & 0.8098 & 0.5020 \\
+Indian Pines & 200 & 0.4658 & 0.4381 & 0.5008 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{SAR Baseline, Modality-Dropout Ablation \& Per-Class Support}
+On Augsburg~\cite{hong2021multimodal} (332$\times$485, 7 classes, 761 train / 77533 test), the SAR-only RBF-SVM baseline reaches OA 0.8211 (macro-F1 0.4432). Naive cross-modal FFT phase correlation on speckled raw SAR vs.\ HSI fails (\texttt{passed} = false, shift = 110.4627\,px); subsequent fusion uses the benchmark's pre-aligned arrays.
+
+Table~\ref{tab:ablation} reports a 3-seed (42, 43, 44) controlled ablation comparing fusion \emph{with} versus \emph{without} modality dropout across 0\%, 50\%, and 100\% optical cloud occlusion. Modality dropout lifts 100\%-cloud (SAR-only) OA by 0.0086. Table~\ref{tab:perclass} reports per-class test support and F1 for \texttt{fusion\_augsburg.pt} (Error Guard E9). Fig.~\ref{fig:cloud_attr} shows the cloud-robustness curve alongside per-modality occlusion \emph{attention} (optical 0.1096, SAR 0.3437, cross-seed stability $r =$ 0.9980, SAR-ablated optical 0.3339).
+
+\begin{table}[t]
+\centering
+\caption{3-Seed Modality-Dropout Ablation on Augsburg (Mean $\pm$ Std)}
+\label{tab:ablation}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Variant} & \textbf{0\% Cloud OA} & \textbf{50\% Cloud OA} & \textbf{100\% Cloud OA} \\
+\midrule
+With Dropout & 0.8518$\pm$0.0037 & 0.8315$\pm$0.0039 & 0.8127$\pm$0.0043 \\
+No Dropout & 0.8549$\pm$0.0034 & 0.8292$\pm$0.0028 & 0.8040$\pm$0.0043 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Augsburg Per-Class Test Support \& F1 (\texttt{fusion\_augsburg.pt})}
+\label{tab:perclass}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+\textbf{Class} & \textbf{Support} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} \\
+\midrule
+Forest & 13361 & 0.9207 & 0.9188 & 0.9198 \\
+Residential & 30065 & 0.8426 & 0.9321 & 0.8851 \\
+Industrial & 3830 & 0.6141 & 0.2269 & 0.3314 \\
+Low Plants & 26609 & 0.9616 & 0.9326 & 0.9469 \\
+Allotment & 523 & 0.1178 & 0.5526 & 0.1942 \\
+Commercial & 1638 & 0.2409 & 0.0690 & 0.1073 \\
+Water & 1507 & 0.7990 & 0.4247 & 0.5546 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\columnwidth]{figures/cloud_robustness.png}\hfill
+  \includegraphics[width=0.49\columnwidth]{figures/attribution_overlay.png}
+  \caption{Left: Augsburg cloud robustness (SAR always on). Right: Per-modality \emph{attention} (suggestive, not causal evidence).}
+  \label{fig:cloud_attr}
+\end{figure}
+
+\subsection{Calibration \& Conformal Coverage (Gates 4, 8)}
+Temperature scaling fits $T =$ 0.9190 on validation logits (153 samples), yielding test ECE before/after of 0.0537 / 0.0636. Split-conformal prediction (Table~\ref{tab:conformal}, Fig.~\ref{fig:cal}) systematically under-covers the held-out Augsburg test set (77533 samples) by 5--6 percentage points across all target levels.
+
+\begin{table}[t]
+\centering
+\caption{Split-Conformal Coverage on Augsburg (Gate 8)}
+\label{tab:conformal}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Target} & \textbf{Empirical} & \textbf{Gap} & \textbf{Mean Set Size} \\
+\midrule
+0.80 & 0.7395 & -0.0605 & 0.7851 \\
+0.85 & 0.7809 & -0.0691 & 0.8401 \\
+0.90 & 0.8508 & -0.0492 & 0.9629 \\
+0.95 & 0.8927 & -0.0573 & 1.0807 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.47\columnwidth]{figures/reliability_diagram.png}\hfill
+  \includegraphics[width=0.50\columnwidth]{figures/conformal_coverage.png}
+  \caption{Left: 15-bin reliability diagram ($T=$ 0.9190). Right: Split-conformal empirical vs.\ target coverage showing the 5--6 point exchangeability gap.}
+  \label{fig:cal}
+\end{figure}
+
+\subsection{Pune Sentinel-2, Change Sanity, Few-Shot, Text \& Edge (Gates 5--7, 9)}
+Five real Copernicus Sentinel-2 L2A AOIs~\cite{copernicus_s2} around Pune (10\,m, B02/B03/B04/B08) are ingested with explicit spectral-adapter honesty (4 measured / 200 imputed positions).
+\begin{itemize}
+  \item \textbf{Gate 5 (Change Sanity):} On synthetic injected change over real Pune Khadakwasla S2 (Fig.~\ref{fig:change}), recall = 1.0000, precision = 1.0000, coreg = true. This is strictly a \emph{sanity check} (never a capability metric). An un-injected real pair (\texttt{pune\_khadakwasla} vs.\ \texttt{pune\_mulshi}) reports 4096 / 4096 candidate pixels only.
+  \item \textbf{Gate 6 (Few-Shot Adaptation):} Regularized Ridge probes (5 seeds) on frozen \texttt{pretrained\_vit.pt} Indian Pines embeddings yield 1-shot 0.2618, 5-shot 0.2830, 10-shot 0.2732, and 20-shot 0.3339 (\texttt{monotonic} = false, reflecting small-support sampling variance).
+  \item \textbf{Gate 7 (Text/OSINT Ablation):} Using \emph{synthetic public captions} and a deterministic offline encoder, text-off ablation drops OA from 0.9024 to 0.8510 ($\Delta =$ 0.0514).
+  \item \textbf{Gate 9 (On-Device Readiness):} Dynamic INT8 quantization matches FP32 accuracy (0.8648 vs.\ 0.8645, $\Delta =$ 0.0003), with median CPU latency 0.6552\,ms (FP32) vs.\ 0.9742\,ms (INT8)---no CPU speedup at this compact model size, and no mobile device tested.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\columnwidth]{figures/change_triptych.png}
+  \caption{Gate 5 synthetic injection sanity check over real Pune Khadakwasla Sentinel-2 L2A (before, after with injected patches, candidate mask).}
+  \label{fig:change}
+\end{figure}
+
+\section{Discussion \& Limitations}
+\textbf{Cross-Cutting Calibration Finding (G3c, G4, G8).} \emph{Temperature scaling and conformal prediction both assume exchangeability; the remote-sensing val$\rightarrow$test shift violates it, degrading calibration by 5--6 points. We quantify this rather than tune it away, and treat cross-domain calibration as the central open problem.}
+
+Additional open limitations are reported directly from JSON artifacts: raw speckled SAR--optical FFT co-registration fails (Gate~3a); small-support few-shot adaptation remains high-variance (Gate~6); text fusion relies on synthetic public captions rather than classified OSINT (Gate~7); change detection \texttt{1.0/1.0} reflects synthetic injection sanity only (Gate~5); and mobile embedded hardware has not yet been benchmarked (Gate~9).
+
+\section{Conclusion \& Future Work}
+SentinelFusion demonstrates that a single, open, reproducible stack can achieve band-agnostic spectral transfer, graceful SAR fallback under cloud occlusion, sub-millisecond CPU inference, and cold offline end-to-end execution (2.5312\,s across all four demo beats) without fabricated metrics. Future work focuses on Indian theatre Sentinel-1/2 and Cartosat-class validation, learned SAR--optical co-registration, covariate-shift-weighted conformal calibration~\cite{tibshirani2019conformal}, and embedded hardware qualification.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

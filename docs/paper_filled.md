@@ -4,13 +4,13 @@
 
 | Check | Passed | Key Evidence |
 |---|---|---|
-| Overfit (200 pixels, 300 steps) | true | train_acc=1.000000 |
-| Shuffle (permuted train labels) | true | test_acc=0.242096, majority=0.242096, macro_f1=0.024364 |
+| Overfit (200 pixels, 300 steps) | true | train_acc=1.0000 |
+| Shuffle (permuted train labels) | true | test_acc=0.2421, majority=0.2421, macro_f1=0.0244 |
 | Leakage (per-class spatial split) | true | shared_patch_pixels=0, classes=16 |
 
 - **Gate 0 verdict (`all_passed`):** true
-- **RBF-SVM baseline (`baseline.json`):** train_oa=0.928738, test_oa=0.720237, test_macro_f1=0.784715
-- **TinyCNN test OA (`gate0.json`):** 0.734049
+- **RBF-SVM baseline (`baseline.json`):** train_oa=0.9287, test_oa=0.7202, test_macro_f1=0.7847
+- **TinyCNN test OA (`gate0.json`):** 0.7340
 
 ![Salinas Per-Class Spatial Split](figures/salinas_split.png)
 
@@ -18,29 +18,29 @@
 
 | Dataset | Bands | n_train | n_test | Test OA | Macro-F1 |
 |---|---|---|---|---|---|
-| Salinas | 204 | 30802 | 8761 | 0.718069 | 0.809797 |
-| Indian Pines | 200 | 7168 | 3081 | 0.465758 | 0.438060 |
+| Salinas | 204 | 30802 | 8761 | 0.7181 | 0.8098 |
+| Indian Pines | 200 | 7168 | 3081 | 0.4658 | 0.4381 |
 
 ## 3. Gate 3a — Augsburg SAR Baseline
 
 - **SAR shape:** [332, 485, 4]
 - **HSI shape:** [332, 485, 180]
 - **n_train / n_test:** 761 / 77533
-- **Co-registration check passed:** false (shift_px=110.462663)
-- **SAR-only RBF-SVM:** train_oa=0.852825, test_oa=0.821057, macro_f1=0.443178
+- **Co-registration check passed:** false (shift_px=110.4627)
+- **SAR-only RBF-SVM:** train_oa=0.8528, test_oa=0.8211, macro_f1=0.4432
 
 ## 4. Gate 3c — Multimodal Fusion, Calibration, and Cloud Robustness
 
-- **Temperature:** 0.919035
-- **ECE (before / after temperature scaling):** 0.053732 / 0.063600
+- **Temperature:** 0.9190
+- **ECE (before / after temperature scaling):** 0.0537 / 0.0636
 
 | Optical Cloud Occlusion | Test OA | Macro-F1 |
 |---|---|---|
-| 0% | 0.864471 | 0.562732 |
-| 25% | 0.846865 | 0.519883 |
-| 50% | 0.830214 | 0.483937 |
-| 75% | 0.814105 | 0.449298 |
-| 100% | 0.798899 | 0.417633 |
+| 0% | 0.8645 | 0.5627 |
+| 25% | 0.8469 | 0.5199 |
+| 50% | 0.8302 | 0.4839 |
+| 75% | 0.8141 | 0.4493 |
+| 100% | 0.7989 | 0.4176 |
 
 ![Augsburg Cloud Robustness](figures/cloud_robustness.png)
 
@@ -52,8 +52,8 @@
 
 | AOI ID | Status | Date | Cloud % | Mean Confidence |
 |---|---|---|---|---|
-| pune_khadakwasla | ingested | 2024-11-19 | 0.000070 | 0.753473 |
-| pune_hinjewadi | ingested | 2024-11-19 | 0.000070 | 0.786129 |
-| pune_lohegaon | ingested | 2024-11-19 | 0.000070 | 0.794755 |
-| pune_mulshi | ingested | 2024-11-19 | 0.000070 | 0.729634 |
-| pune_chakan | ingested | 2024-11-19 | 0.000070 | 0.794846 |
+| pune_khadakwasla | ingested | 2024-11-19 | 0.0001 | 0.7535 |
+| pune_hinjewadi | ingested | 2024-11-19 | 0.0001 | 0.7861 |
+| pune_lohegaon | ingested | 2024-11-19 | 0.0001 | 0.7948 |
+| pune_mulshi | ingested | 2024-11-19 | 0.0001 | 0.7296 |
+| pune_chakan | ingested | 2024-11-19 | 0.0001 | 0.7948 |

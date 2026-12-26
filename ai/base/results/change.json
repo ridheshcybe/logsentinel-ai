@@ -1,0 +1,38 @@
+{
+  "aoi_id": "pune_khadakwasla",
+  "test_type": "sanity_synthetic_injection",
+  "mode": "synthetic_injected_on_real_pune_s2",
+  "label": "candidate",
+  "sanity_note": "Detects known injected synthetic change (sanity check, never a capability metric; never print 1.0/1.0 without 'synthetic injection').",
+  "device": "mps",
+  "seed": 42,
+  "grid_shape": [
+    64,
+    64
+  ],
+  "coregistration": {
+    "passed": true,
+    "dy": 0.0,
+    "dx": 0.0,
+    "shift_px": 0.0
+  },
+  "conformal_threshold": 0.0,
+  "injected_pixels": 288,
+  "detected_pixels": 288,
+  "recall": 1.0,
+  "precision": 1.0,
+  "passed": true,
+  "real_pair_uninjected": {
+    "available": true,
+    "pair": [
+      "pune_khadakwasla",
+      "pune_mulshi"
+    ],
+    "label": "candidate_only_no_gt",
+    "candidate_pixels": 4096,
+    "total_pixels": 4096,
+    "candidate_fraction": 1.0
+  },
+  "caveat": "Candidate detection only; no ground-truth operational damage labels.",
+  "plot": "ai/base/results/change_triptych.png"
+}

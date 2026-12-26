@@ -1,0 +1,16 @@
+{
+  "dataset": "salinas+indian_pines",
+  "probe_dataset": "salinas",
+  "device": "mps",
+  "seed": 42,
+  "epochs": 25,
+  "mask_ratio": 0.4,
+  "final_recon_mse": 0.030395796739806732,
+  "pretrained_linear_probe_oa": 0.6709279762584179,
+  "pretrained_linear_probe_macro_f1": 0.7159280085129758,
+  "random_init_linear_probe_oa": 0.5438876840543317,
+  "random_init_linear_probe_macro_f1": 0.33965869292798695,
+  "oa_gain": 0.1270402922040862,
+  "passed": true,
+  "checkpoint": "ai/base/checkpoints/pretrained_vit.pt"
+}

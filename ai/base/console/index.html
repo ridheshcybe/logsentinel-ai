@@ -3,103 +3,514 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SentinelFusion Console</title>
+  <title>SentinelFusion — Multi-Role C4ISR Console</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    :root { --bg:#0b1220; --panel:#111a2e; --border:#24324d; --text:#e2e8f0; --muted:#94a3b8; --ok:#22c55e; --accent:#38bdf8; }
+    :root {
+      --bg:#070d19; --panel:#0f172a; --panel2:#162238; --border:#25344f;
+      --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8;
+      --ok:#22c55e; --warn:#f59e0b; --err:#ef4444;
+    }
+    * { box-sizing:border-box; }
     body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
-    header { padding:18px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
-    header h1 { margin:0; font-size:20px; letter-spacing:0.4px; }
-    .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(34,197,94,.15); color:var(--ok); border:1px solid rgba(34,197,94,.35); }
-    main { max-width:1180px; margin:0 auto; padding:24px; display:grid; gap:20px; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+    header { padding:14px 24px; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; background:#0b1220; position:sticky; top:0; z-index:10; }
+    header h1 { margin:0; font-size:18px; letter-spacing:0.3px; }
+    .roles { display:flex; gap:6px; flex-wrap:wrap; }
+    .role-btn { background:var(--panel2); color:var(--muted); border:1px solid var(--border); border-radius:8px; padding:7px 14px; font-weight:600; font-size:13px; cursor:pointer; }
+    .role-btn.active { background:var(--accent); color:#07101f; border-color:var(--accent); }
+    .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; border:1px solid; }
+    .badge-ok { background:rgba(34,197,94,.14); color:var(--ok); border-color:rgba(34,197,94,.4); }
+    .badge-warn { background:rgba(245,158,11,.14); color:var(--warn); border-color:rgba(245,158,11,.4); }
+    .badge-err { background:rgba(239,68,68,.14); color:var(--err); border-color:rgba(239,68,68,.4); }
+    main { max-width:1260px; margin:0 auto; padding:20px; }
+    .view { display:none; gap:18px; flex-direction:column; }
+    .view.active { display:flex; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
     .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
-    .card h2 { margin:0 0 10px; font-size:15px; color:var(--accent); }
-    table { width:100%; border-collapse:collapse; font-size:13px; }
-    th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-weight:500; }
-    .plots { display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:16px; }
+    .card h2 { margin:0 0 10px; font-size:14px; color:var(--accent); text-transform:uppercase; letter-spacing:0.6px; }
+    .kpi { font-size:28px; font-weight:800; color:#fff; margin:4px 0; }
+    .muted { color:var(--muted); font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:6px 5px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:12px; }
+    input[type="number"], input[type="text"], select, textarea {
+      background:#080e1a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-size:13px;
+    }
+    textarea { width:100%; min-height:66px; resize:vertical; }
+    button.primary { background:var(--accent); color:#07101f; border:none; border-radius:6px; padding:8px 14px; font-weight:700; cursor:pointer; }
+    button.secondary { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:7px 12px; font-weight:600; cursor:pointer; }
+    .pill { display:inline-block; padding:3px 9px; margin:2px 4px 2px 0; border-radius:999px; background:var(--panel2); border:1px solid var(--border); font-size:12px; }
+    .bar-wrap { margin:8px 0; }
+    .bar-label { display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px; }
+    .bar-track { height:10px; background:#080e1a; border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+    .bar-fill { height:100%; transition:width 0.25s ease; }
+    .stepper { display:grid; grid-template-columns: repeat(5, 1fr); gap:8px; margin:10px 0; }
+    .step { padding:10px; border-radius:8px; border:1px solid var(--border); background:#080e1a; text-align:center; font-size:12px; font-weight:700; color:var(--muted); }
+    .step.active { border-color:var(--accent); color:var(--accent); background:rgba(56,189,248,.12); }
+    .step.done { border-color:var(--ok); color:var(--ok); background:rgba(34,197,94,.12); }
+    .plots { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:14px; }
     img { width:100%; border-radius:8px; border:1px solid var(--border); background:#fff; }
-    .controls { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:12px; }
-    input[type="number"] { background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; width:110px; }
-    button { background:var(--accent); color:#0b1220; border:none; border-radius:6px; padding:7px 14px; font-weight:600; cursor:pointer; }
-    pre { margin:0; padding:12px; border-radius:8px; background:#080e1a; border:1px solid var(--border); font-size:12px; overflow:auto; }
+    .banner { padding:18px; border-radius:10px; border:2px solid var(--ok); background:rgba(34,197,94,.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .banner.warn { border-color:var(--warn); background:rgba(245,158,11,.1); }
+    .banner.err { border-color:var(--err); background:rgba(239,68,68,.1); }
   </style>
 </head>
 <body>
   <header>
-    <h1>SentinelFusion — Multimodal EO/SAR Console</h1>
-    <span class="badge" id="status">LOADING...</span>
+    <div>
+      <h1>SentinelFusion — Multi-Role EO/SAR/NLP Console</h1>
+      <div class="muted">Real checkpoints only • Zero mocked predictions • Audit-logged</div>
+    </div>
+    <div class="roles" id="roleTabs">
+      <button class="role-btn active" data-role="soldier">Soldier</button>
+      <button class="role-btn" data-role="analyst">Analyst</button>
+      <button class="role-btn" data-role="director">Director</button>
+      <button class="role-btn" data-role="tech">Technical Support</button>
+    </div>
+    <span class="badge badge-ok" id="statusBadge">LIVE API</span>
   </header>
+
   <main>
-    <div class="grid" id="cards"></div>
-
-    <div class="card">
-      <h2>Live Augsburg Fusion Inference (Real Checkpoint)</h2>
-      <div class="controls">
-        <label>Test Pixel Index: <input id="pxIdx" type="number" min="0" max="77532" value="0" /></label>
-        <label><input id="optCloud" type="checkbox" /> Optical Occluded (Cloud)</label>
-        <label><input id="sarDrop" type="checkbox" /> SAR Dropped</label>
-        <button id="runBtn">Run Inference</button>
+    <!-- ALWAYS-ON PIPELINE-CONNECTED NLP ASSISTANT -->
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h2 style="margin:0;">Ask SentinelFusion AI (Connected to Full Pipeline)</h2>
+        <span class="muted">Live JSONs • Checkpoints • Missions • Audit • Global Feed</span>
       </div>
-      <pre id="inferOut">Click "Run Inference" to query /api/infer.</pre>
+      <div class="controls" style="margin-bottom:8px;">
+        <input id="askInput" type="text" style="flex:1; min-width:260px;" placeholder="Ask anything: e.g., What does the AI see on pixel 0 under cloud? Why did calibration degrade?" />
+        <button class="primary" id="askBtn">Ask AI</button>
+      </div>
+      <div style="margin-bottom:8px;">
+        <button class="secondary" onclick="quickAsk('What is the latency and accuracy?')">Latency &amp; Accuracy</button>
+        <button class="secondary" onclick="quickAsk('Why did calibration degrade?')">Calibration Finding</button>
+        <button class="secondary" onclick="quickAsk('What does the AI see on pixel 0 under cloud?')">Pixel 0 Under Cloud</button>
+        <button class="secondary" onclick="quickAsk('How many predictions were correct?')">Audit Accuracy</button>
+      </div>
+      <div id="askAnswer" style="font-size:13.5px; line-height:1.5; background:#080e1a; border:1px solid var(--border); border-radius:8px; padding:10px 12px; color:#e2e8f0;">
+        Ask any question about SentinelFusion metrics, calibration, missions, threats, or a specific pixel.
+      </div>
+      <div id="askSources" class="muted" style="margin-top:6px;"></div>
+      <div class="controls" style="margin-top:10px; margin-bottom:0; padding-top:10px; border-top:1px solid var(--border);">
+        <span class="muted" style="font-weight:700;">INJECT TEST CASE:</span>
+        <select id="scenarioSelect" style="flex:1; min-width:220px;"></select>
+        <button class="primary" id="injectScenarioBtn">Inject Scenario</button>
+        <span id="scenarioNote" class="muted"></span>
+      </div>
     </div>
 
-    <div class="plots">
+    <!-- GLOBAL TACTICAL SITUATION GLOBE (100% OFFLINE CANVAS) -->
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin:0;">Global Tactical Situation Globe — Real Satellite Map &amp; 3D Globe</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="primary" id="modeSatBtn">Real Satellite Map</button>
+          <button class="secondary" id="modeGlobeBtn">3D Globe (Offline)</button>
+          <button class="secondary" id="globeSpinBtn">Pause Spin</button>
+          <button class="secondary" id="globePuneBtn">Focus Pune (India)</button>
+          <button class="secondary" id="globeResetBtn">Reset View</button>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: minmax(280px, 420px) 1fr; gap:16px; align-items:center;">
+        <div>
+          <div id="satMap" style="width:100%; height:340px; border-radius:10px; border:1px solid var(--border); background:#050a14;"></div>
+          <canvas id="globeCanvas" width="340" height="340" style="width:100%; max-width:340px; margin:0 auto; display:none; border-radius:10px; background:#050a14; border:1px solid var(--border); cursor:grab; touch-action:none;"></canvas>
+        </div>
+        <div>
+          <div class="muted" style="margin-bottom:8px;">Real Pune S2 &amp; live EONET coordinates; injected turret/shelling events are simulated test cases.</div>
+          <div id="globeLegend" style="margin-bottom:8px;">
+            <span class="pill" style="border-color:#ef4444; color:#fca5a5;">● HIGH (Shelling / Turret / Convoy)</span>
+            <span class="pill" style="border-color:#f59e0b; color:#fde68a;">● MEDIUM (UAV / Cloud / Global)</span>
+            <span class="pill" style="border-color:#38bdf8; color:#bae6fd;">● ROUTINE (Local AOI)</span>
+          </div>
+          <div id="globePinList" style="max-height:220px; overflow:auto; font-size:12.5px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MULTI-SOURCE SENSOR & PUBLIC DATA INGESTION REGISTRY -->
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h2 style="margin:0;">Multi-Source Sensor &amp; Public Feed Registry</h2>
+        <span class="muted">Drag globe to rotate • Scroll to zoom • Public &amp; authorized feeds only</span>
+      </div>
+      <div class="grid" id="feedSourcesGrid"></div>
+    </div>
+
+    <!-- 1. SOLDIER VIEW -->
+    <section class="view active" id="view-soldier">
+      <div class="banner" id="soldierBanner">
+        <div>
+          <div class="muted">TACTICAL DECISION STATUS</div>
+          <div class="kpi" id="soldierAction">NO CURRENT THREATS</div>
+          <div class="muted" id="soldierSensor">Dual-modality EO+SAR standby • Next scan in <strong id="soldierCountdown">01:00</strong></div>
+        </div>
+        <div id="soldierConf" class="badge badge-ok">CLEAR • 01:00</div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Active Mission Stage</h2>
+          <div class="kpi" id="soldierMissionStage">—</div>
+          <div class="muted" id="soldierExtraction">Extraction corridor: awaiting active mission</div>
+        </div>
+        <div class="card">
+          <h2>Field Report (NLP → Mission)</h2>
+          <textarea id="soldierText" placeholder="e.g., Hostile convoy movement spotted near Khadakwasla dam under heavy cloud cover"></textarea>
+          <div class="controls" style="margin-top:8px; margin-bottom:0;">
+            <label class="muted"><input id="soldierCloud" type="checkbox" /> Cloud cover</label>
+            <button class="primary" id="soldierSubmit">Launch Mission</button>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
-        <h2>Cloud Robustness Curve (Augsburg)</h2>
-        <img src="/api/plot/cloud_robustness.png" alt="Cloud Robustness" />
+        <h2>5-Stage Mission Tracker (Detect → Plan → Operate → Extract → Report)</h2>
+        <div id="soldierStepper"></div>
+      </div>
+    </section>
+
+    <!-- 2. ANALYST VIEW -->
+    <section class="view" id="view-analyst">
+      <div class="card">
+        <h2>Live Calibrated Triage (Augsburg Fusion Checkpoint)</h2>
+        <div class="controls">
+          <label>Test Pixel: <input id="pxIdx" type="number" min="0" max="77532" value="0" /></label>
+          <label><input id="optCloud" type="checkbox" /> Optical Occluded (Cloud)</label>
+          <label><input id="sarDrop" type="checkbox" /> SAR Dropped</label>
+          <button class="primary" id="runBtn">Run Triage</button>
+        </div>
+        <div class="grid" id="triageOut">
+          <div class="card" style="background:#080e1a;">
+            <div class="muted">Decision & Confidence</div>
+            <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
+              <span id="triBadge" class="badge badge-ok">—</span>
+              <span id="triConf" style="font-size:20px; font-weight:700;">—</span>
+            </div>
+            <div class="muted" id="triMeta" style="margin-top:8px;">Click "Run Triage" to invoke /api/infer.</div>
+          </div>
+          <div class="card" style="background:#080e1a;">
+            <div class="muted">Conformal Prediction Set (90% target)</div>
+            <div id="triSet" style="margin-top:8px;"><span class="muted">—</span></div>
+            <div class="muted" id="triLat" style="margin-top:8px;">Latency: —</div>
+          </div>
+          <div class="card" style="background:#080e1a;">
+            <div class="muted">Attention (suggestive, not causal)</div>
+            <div class="bar-wrap">
+              <div class="bar-label"><span>Optical (HSI)</span><span id="attOptVal">0.000</span></div>
+              <div class="bar-track"><div class="bar-fill" id="attOptBar" style="width:0%; background:#38bdf8;"></div></div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-label"><span>SAR (dB)</span><span id="attSarVal">0.000</span></div>
+              <div class="bar-track"><div class="bar-fill" id="attSarBar" style="width:0%; background:#f59e0b;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>What the AI Saw (Plain-English NLP Brief)</h2>
+        <div id="aiNarrativeBox" style="font-size:13.5px; line-height:1.5; color:#e2e8f0; background:#080e1a; border:1px solid var(--border); border-radius:8px; padding:12px;">
+          Run Triage or analyze a global feed event to see a plain-English explanation of what the AI saw.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">Global Live Feed (Auto-Scan)</h2>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="pill" id="feedSource">Loading feed...</span>
+            <span class="muted">Next scan in <strong id="analystCountdown">01:00</strong></span>
+            <button class="secondary" id="scanNowBtn">Scan Now</button>
+          </div>
+        </div>
+        <div class="grid" id="globalFeedGrid"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <h2 style="margin:0;">Analyst Threat Queue (Auto-Filtered • Benign Discarded)</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="muted" id="scannerStats">Scanned: 0 • Saved: 0 • Discarded: 0</span>
+            <button class="primary" id="syncScannerBtn">Sync Now</button>
+          </div>
+        </div>
+        <div id="scannerDiagram" style="margin-bottom:12px;"></div>
+        <div id="analystQueueGrid" class="grid"></div>
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <strong style="font-size:12.5px; color:var(--accent);">Saved Threat Evidence .ZIP Archives (95-Day / 3+ Month Retention)</strong>
+            <button class="secondary" id="refreshArchivesBtn" style="padding:4px 10px; font-size:11.5px;">Refresh .ZIPs</button>
+          </div>
+          <div id="archivesList" class="muted">No ZIP archives saved yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>End-to-End NLP Mission Pipeline</h2>
+        <div class="controls">
+          <input id="analystText" type="text" style="flex:1; min-width:260px;" value="UAV activity near Lohegaon airbase runway under smoke and haze" />
+          <select id="analystAoi">
+            <option value="pune_lohegaon">pune_lohegaon</option>
+            <option value="pune_khadakwasla">pune_khadakwasla</option>
+            <option value="pune_hinjewadi">pune_hinjewadi</option>
+            <option value="pune_mulshi">pune_mulshi</option>
+            <option value="pune_chakan">pune_chakan</option>
+          </select>
+          <button class="secondary" id="nlpOnlyBtn">Analyze NLP</button>
+          <button class="primary" id="createMissionBtn">Create 5-Stage Mission</button>
+        </div>
+        <div id="nlpPreview" class="muted" style="margin-bottom:8px;">Offline prototype NLP on public/synthetic text, not classified OSINT.</div>
+        <div id="analystMissionBox"></div>
+      </div>
+
+      <div class="plots">
+        <div class="card"><h2>Cloud Robustness (Augsburg)</h2><img src="/api/plot/cloud_robustness.png" alt="Cloud" /></div>
+        <div class="card"><h2>Reliability Diagram (15 bins)</h2><img src="/api/plot/reliability_diagram.png" alt="Reliability" /></div>
+        <div class="card"><h2>Conformal Coverage</h2><img src="/api/plot/conformal_coverage.png" alt="Conformal" /></div>
+        <div class="card"><h2>Attention Overlay (not causal)</h2><img src="/api/plot/attribution_overlay.png" alt="Attribution" /></div>
+        <div class="card"><h2>Change Detection (Synthetic Sanity)</h2><img src="/api/plot/change_triptych.png" alt="Change" /></div>
+        <div class="card"><h2>Spatial Split (Salinas)</h2><img src="/api/plot/salinas_split.png" alt="Split" /></div>
+      </div>
+
+      <div class="card">
+        <h2>Pune AOIs — Real Copernicus Sentinel-2 L2A (10m)</h2>
+        <div id="puneNote" class="muted" style="color:var(--warn); margin-bottom:10px;"></div>
+        <div class="grid" id="puneGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. DIRECTOR VIEW -->
+    <section class="view" id="view-director">
+      <div class="grid" id="directorKpis"></div>
+      <div class="card">
+        <h2>Central Open Finding (G3c, G4, G8)</h2>
+        <div id="directorFinding" style="font-size:14px; color:#fde68a;"></div>
       </div>
       <div class="card">
-        <h2>Per-Class Spatial Split (Salinas)</h2>
-        <img src="/api/plot/salinas_split.png" alt="Salinas Split" />
+        <h2>Live Verification Ledger (CORRECT / INCORRECT)</h2>
+        <div id="directorAccSummary" class="muted" style="margin-bottom:8px;">Loading audit ledger...</div>
+        <table>
+          <thead><tr><th>Timestamp</th><th>Pixel</th><th>Pred</th><th>True</th><th>Status</th><th>Conf</th><th>Triage</th><th>ms</th></tr></thead>
+          <tbody id="directorAuditBody"></tbody>
+        </table>
       </div>
-    </div>
+      <div class="card">
+        <h2>After-Action Reports & Mission Portfolio</h2>
+        <div id="directorMissions" class="muted">No missions created yet.</div>
+      </div>
+      <div class="card">
+        <h2>Verified Evidence Ledger (Gates 0–10)</h2>
+        <div class="grid" id="gateCards"></div>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>Pune AOIs — Real Copernicus Sentinel-2 L2A (10m)</h2>
-      <div id="puneNote" style="font-size:12px; color:#f59e0b; margin-bottom:12px;"></div>
-      <div class="grid" id="puneGrid"></div>
-    </div>
+    <!-- 4. TECHNICAL SUPPORT VIEW -->
+    <section class="view" id="view-tech">
+      <div class="grid" id="techHealth"></div>
+      <div class="card">
+        <h2>Hardware & Quantization Diagnostics</h2>
+        <table id="techBenchTable"></table>
+      </div>
+      <div class="card">
+        <h2>Live Inference Audit Log (/api/audit)</h2>
+        <table>
+          <thead><tr><th>Timestamp</th><th>Pixel</th><th>Opt Cloud</th><th>SAR Drop</th><th>Pred / True</th><th>Conf</th><th>Triage</th><th>Conformal Set</th><th>ms</th></tr></thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
-    function fmt(x) { return typeof x === 'number' ? x.toFixed(4) : String(x); }
+    const fmt = (x, d = 4) => typeof x === 'number' ? x.toFixed(d) : String(x ?? '—');
+    const STAGES = ['DETECT', 'PLAN', 'OPERATE', 'EXTRACT', 'REPORT'];
+    let lastResults = {};
+    let lastMissions = [];
+    let scanSec = 60;
+    let scanRemaining = 60;
 
-    async function loadDashboard() {
-      const res = await fetch('/api/results');
-      const data = await res.json();
-      const cards = document.getElementById('cards');
-      const g0 = data.gate0, g1 = data.gate1, g3a = data.gate3a, g3c = data.gate3c;
+    function fmtMMSS(s) {
+      const m = Math.floor(Math.max(0, s) / 60);
+      const r = Math.max(0, s) % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
 
-      document.getElementById('status').textContent = (g0 && g0.all_passed) ? 'GATE 0 PASSED · LIVE API' : 'LIVE API';
+    function updateCountdowns() {
+      const ts = fmtMMSS(scanRemaining);
+      const sc = document.getElementById('soldierCountdown');
+      const ac = document.getElementById('analystCountdown');
+      if (sc) sc.textContent = ts;
+      if (ac) ac.textContent = ts;
+      const confBadge = document.getElementById('soldierConf');
+      if (confBadge && confBadge.textContent.startsWith('CLEAR')) {
+        confBadge.textContent = `CLEAR • ${ts}`;
+      }
+    }
 
-      cards.innerHTML = `
-        <div class="card"><h2>Gate 0 — Salinas Trust</h2><table>
-          <tr><th>Overfit</th><td>${g0?.overfit?.passed ? 'PASS' : 'FAIL'} (${fmt(g0?.overfit?.evidence?.train_acc)})</td></tr>
-          <tr><th>Shuffle</th><td>${g0?.shuffle?.passed ? 'PASS' : 'FAIL'} (F1 ${fmt(g0?.shuffle?.evidence?.test_macro_f1)})</td></tr>
-          <tr><th>Leakage</th><td>${g0?.leakage?.passed ? 'PASS' : 'FAIL'} (shared ${g0?.leakage?.evidence?.shared_patch_pixels})</td></tr>
-          <tr><th>SVC / CNN OA</th><td>${fmt(g0?.baseline_oa)} / ${fmt(g0?.cnn_oa)}</td></tr>
-        </table></div>
-        <div class="card"><h2>Gate 1 — Shared SpectralViT</h2><table>
-          <tr><th>Salinas (204)</th><td>OA ${fmt(g1?.salinas?.test_oa)} · F1 ${fmt(g1?.salinas?.test_macro_f1)}</td></tr>
-          <tr><th>Indian Pines (200)</th><td>OA ${fmt(g1?.indian_pines?.test_oa)} · F1 ${fmt(g1?.indian_pines?.test_macro_f1)}</td></tr>
-        </table></div>
-        <div class="card"><h2>Gate 3a — Augsburg SAR</h2><table>
-          <tr><th>Train OA</th><td>${fmt(g3a?.sar_train_oa)}</td></tr>
-          <tr><th>Test OA</th><td>${fmt(g3a?.sar_test_oa)}</td></tr>
-          <tr><th>Macro-F1</th><td>${fmt(g3a?.sar_test_macro_f1)}</td></tr>
-        </table></div>
-        <div class="card"><h2>Gate 3c — Fusion & Calibration</h2><table>
-          <tr><th>0% Cloud OA</th><td>${fmt(g3c?.cloud_robustness_curve?.[0]?.oa)}</td></tr>
-          <tr><th>100% Cloud OA</th><td>${fmt(g3c?.cloud_robustness_curve?.[4]?.oa)}</td></tr>
-          <tr><th>ECE (before/after)</th><td>${fmt(g3c?.ece_before)} / ${fmt(g3c?.ece_after)}</td></tr>
-        </table></div>
+    async function loadGlobalFeed() {
+      try {
+        const r = await fetch('/api/global/feed');
+        if (!r.ok) return;
+        const data = await r.json();
+        scanSec = data.scan_interval_sec || 60;
+        scanRemaining = scanSec;
+        document.getElementById('feedSource').textContent = data.source || 'Feed';
+        const grid = document.getElementById('globalFeedGrid');
+        const events = data.events || [];
+        if (!events.length) {
+          grid.innerHTML = '<div class="muted">No events returned by feed.</div>';
+          return;
+        }
+        grid.innerHTML = events.map((ev, i) => `
+          <div class="card" style="background:#080e1a;">
+            <div class="pill">${ev.category || 'Event'}</div>
+            <div style="font-weight:700; margin:6px 0 4px;">${ev.title}</div>
+            <div class="muted" style="margin-bottom:8px;">Date: ${ev.date || '—'}</div>
+            <button class="secondary" onclick="analyzeGlobalEvent(${i})">Analyze with AI + NLP</button>
+          </div>
+        `).join('');
+        window._lastGlobalEvents = events;
+      } catch (e) {
+        document.getElementById('feedSource').textContent = 'Feed unavailable';
+      }
+    }
+
+    async function analyzeGlobalEvent(i) {
+      const ev = (window._lastGlobalEvents || [])[i];
+      if (!ev) return;
+      document.getElementById('analystText').value = `${ev.category}: ${ev.title}`;
+      const r = await fetch('/api/missions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          osint_text: `${ev.category}: ${ev.title}`,
+          pixel_idx: i % 50,
+          opt_occluded: false,
+          sar_occluded: false,
+        }),
+      });
+      const m = await r.json();
+      if (m.stages?.DETECT) {
+        applyInferToUI({ ...m.stages.DETECT, pixel_idx: i % 50, opt_occluded: false, sar_occluded: false });
+      }
+      await loadMissions();
+      await loadAudit();
+    }
+
+    document.getElementById('scanNowBtn').addEventListener('click', () => loadGlobalFeed());
+    setInterval(() => {
+      scanRemaining -= 1;
+      if (scanRemaining <= 0) {
+        scanRemaining = scanSec;
+        loadGlobalFeed();
+      }
+      updateCountdowns();
+    }, 1000);
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('view-' + btn.dataset.role).classList.add('active');
+        if (btn.dataset.role === 'tech') loadAudit();
+      });
+    });
+
+    function badgeClass(action) {
+      if (action === 'ACCEPT') return 'badge badge-ok';
+      if (action === 'REJECT') return 'badge badge-err';
+      return 'badge badge-warn';
+    }
+
+    function renderStepper(m) {
+      if (!m) return '<div class="muted">No active mission yet. Launch one from Soldier or Analyst view.</div>';
+      const idx = m.current_stage_index ?? 0;
+      const stepsHtml = STAGES.map((st, i) => {
+        const cls = i < idx ? 'step done' : (i === idx ? 'step active' : 'step');
+        return `<div class="${cls}">${i + 1}. ${st}</div>`;
+      }).join('');
+      const stData = m.stages[m.current_stage] || {};
+      const btn = idx < STAGES.length - 1
+        ? `<button class="primary" onclick="advanceMission('${m.mission_id}')">Advance to ${STAGES[idx + 1]}</button>`
+        : `<span class="badge badge-ok">MISSION REPORT COMPLETE</span>`;
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div><strong>${m.mission_id}</strong> • AOI: <code>${m.aoi_id}</code> • Stage: <strong>${m.current_stage}</strong></div>
+          ${btn}
+        </div>
+        <div class="stepper">${stepsHtml}</div>
+        <div class="muted">${stData.course_of_action || stData.summary || stData.corridor_status || stData.telemetry || ('Threat: ' + (stData.nlp?.threat_category || '—') + ' (' + (stData.nlp?.severity || '—') + ')')}</div>
       `;
     }
 
+    function updateMissionViews() {
+      const latest = lastMissions[0];
+      document.getElementById('soldierStepper').innerHTML = renderStepper(latest);
+      document.getElementById('analystMissionBox').innerHTML = renderStepper(latest);
+      if (latest) {
+        document.getElementById('soldierMissionStage').textContent = latest.current_stage;
+        document.getElementById('soldierExtraction').textContent = 'Extraction: ' + (latest.stages?.EXTRACT?.corridor_status || '—');
+      }
+      const dm = document.getElementById('directorMissions');
+      if (!lastMissions.length) {
+        dm.innerHTML = '<div class="muted">No missions created yet.</div>';
+      } else {
+        dm.innerHTML = lastMissions.map(m => `
+          <div style="border-bottom:1px solid var(--border); padding:8px 0;">
+            <div><strong>${m.mission_id}</strong> • ${m.aoi_id} • <span class="pill">${m.current_stage}</span> <span class="pill">${m.stages?.DETECT?.nlp?.severity || '—'}</span></div>
+            <div class="muted" style="margin-top:4px;">${m.stages?.REPORT?.summary || ''}</div>
+          </div>`).join('');
+      }
+    }
+
+    async function loadMissions() {
+      const r = await fetch('/api/missions');
+      if (!r.ok) return;
+      lastMissions = (await r.json()).missions || [];
+      updateMissionViews();
+    }
+
+    async function advanceMission(id) {
+      await fetch('/api/missions/advance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mission_id: id }),
+      });
+      await loadMissions();
+    }
+
+    function applyInferToUI(d) {
+      const b = document.getElementById('triBadge');
+      b.textContent = d.triage_action;
+      b.className = badgeClass(d.triage_action);
+      document.getElementById('triConf').textContent = fmt(d.confidence * 100, 1) + '%';
+      document.getElementById('triMeta').textContent = `Pred class ${d.pred_class} (true ${d.true_class}) • T=${fmt(d.temperature, 3)} • pixel #${d.pixel_idx}`;
+      document.getElementById('triSet').innerHTML = (d.conformal_set || []).map(c => `<span class="pill">Class ${c}</span>`).join('');
+      document.getElementById('triLat').textContent = `Measured latency: ${fmt(d.latency_ms, 3)} ms`;
+
+      const ao = Math.max(0, Math.min(1, d.attention?.optical || 0));
+      const as = Math.max(0, Math.min(1, d.attention?.sar || 0));
+      document.getElementById('attOptVal').textContent = fmt(d.attention?.optical || 0, 3);
+      document.getElementById('attSarVal').textContent = fmt(d.attention?.sar || 0, 3);
+      document.getElementById('attOptBar').style.width = (ao * 100).toFixed(1) + '%';
+      document.getElementById('attSarBar').style.width = (as * 100).toFixed(1) + '%';
+      if (d.ai_narrative) {
+        document.getElementById('aiNarrativeBox').textContent = d.ai_narrative;
+      }
+
+      const sb = document.getElementById('soldierBanner');
+      sb.className = 'banner' + (d.triage_action === 'REJECT' ? ' err' : (d.triage_action === 'ESCALATE' ? ' warn' : ''));
+      document.getElementById('soldierAction').textContent = `${d.triage_action} — Class ${d.pred_class}`;
+      document.getElementById('soldierConf').textContent = `CONF ${fmt(d.confidence * 100, 1)}%`;
+      document.getElementById('soldierConf').className = badgeClass(d.triage_action);
+      document.getElementById('soldierSensor').textContent = d.opt_occluded ? 'Optical clouded → SAR-primary active' : (d.sar_occluded ? 'SAR dropped → Optical-primary active' : 'Dual EO+SAR fusion active');
+    }
+
     document.getElementById('runBtn').addEventListener('click', async () => {
-      const out = document.getElementById('inferOut');
-      out.textContent = 'Running inference on device...';
       const resp = await fetch('/api/infer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -109,36 +520,601 @@
           sar_occluded: document.getElementById('sarDrop').checked,
         }),
       });
-      out.textContent = JSON.stringify(await resp.json(), null, 2);
+      applyInferToUI(await resp.json());
+      loadAudit();
     });
 
-    async function loadPune() {
-      const resp = await fetch('/api/pune');
-      if (!resp.ok) return;
-      const pune = await resp.json();
-      document.getElementById('puneNote').textContent =
-        `Spectral adapter honesty: ${pune.spectral_mapping.note}`;
-      const grid = document.getElementById('puneGrid');
-      grid.innerHTML = (pune.aois || []).map(a => {
-        if (a.status !== 'ingested') {
-          return `<div class="card"><h2>${a.name}</h2><p style="font-size:13px;color:#94a3b8;">Skipped: ${a.skip_reason}</p></div>`;
-        }
-        const inf = a.inference;
-        return `<div class="card">
-          <h2>${a.name}</h2>
-          <img src="/api/pune/${a.aoi_id}/overlay.png" alt="${a.aoi_id}" style="margin-bottom:8px;" />
-          <table>
-            <tr><th>Date / Cloud</th><td>${a.date} · ${a.cloud_cover.toFixed(2)}%</td></tr>
-            <tr><th>CRS</th><td>${a.crs}</td></tr>
-            <tr><th>Measured / Imputed</th><td>${inf.spectral_mapping.measured_count} measured / ${inf.spectral_mapping.imputed_count} imputed</td></tr>
-            <tr><th>Mean Confidence</th><td>${fmt(inf.mean_confidence)} (class ${inf.top_class})</td></tr>
-          </table>
-        </div>`;
-      }).join('');
+    document.getElementById('nlpOnlyBtn').addEventListener('click', async () => {
+      const r = await fetch('/api/nlp/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: document.getElementById('analystText').value }),
+      });
+      const n = await r.json();
+      document.getElementById('nlpPreview').textContent = `Category: ${n.threat_category} | Severity: ${n.severity} | AOI hint: ${n.aoi_hint} | Terms: ${(n.matched_terms || []).join(', ') || 'none'} — ${n.caveat}`;
+    });
+
+    document.getElementById('createMissionBtn').addEventListener('click', async () => {
+      const r = await fetch('/api/missions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          osint_text: document.getElementById('analystText').value,
+          aoi_id: document.getElementById('analystAoi').value,
+          pixel_idx: Number(document.getElementById('pxIdx').value),
+          opt_occluded: document.getElementById('optCloud').checked,
+          sar_occluded: document.getElementById('sarDrop').checked,
+        }),
+      });
+      const m = await r.json();
+      if (m.stages?.DETECT) applyInferToUI({ ...m.stages.DETECT, pixel_idx: Number(document.getElementById('pxIdx').value), opt_occluded: document.getElementById('optCloud').checked, sar_occluded: document.getElementById('sarDrop').checked });
+      await loadMissions();
+    });
+
+    document.getElementById('soldierSubmit').addEventListener('click', async () => {
+      const txt = document.getElementById('soldierText').value || 'Patrol movement reported near Khadakwasla';
+      const cloud = document.getElementById('soldierCloud').checked;
+      const r = await fetch('/api/missions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ osint_text: txt, pixel_idx: 0, opt_occluded: cloud, sar_occluded: false }),
+      });
+      const m = await r.json();
+      if (m.stages?.DETECT) applyInferToUI({ ...m.stages.DETECT, pixel_idx: 0, opt_occluded: cloud, sar_occluded: false });
+      await loadMissions();
+    });
+
+    async function loadResults() {
+      const r = await fetch('/api/results');
+      const d = await r.json();
+      lastResults = d;
+      const g0 = d.gate0, g1 = d.gate1, g2 = d.gate2, g3a = d.gate3a, g3c = d.gate3c, cal = d.calibration;
+      const lv = d.spectral_vit_latency, od = d.ondevice, chg = d.change, fs = d.fewshot, tf = d.text_fusion, cf = d.conformal, at = d.attribution;
+
+      document.getElementById('statusBadge').textContent = g0?.all_passed ? 'GATE 0 PASSED · LIVE' : 'LIVE API';
+      document.getElementById('directorFinding').textContent = cf?.finding || 'Calibration finding loaded from conformal.json.';
+
+      document.getElementById('directorKpis').innerHTML = `
+        <div class="card"><h2>SpectralViT (204 / 200)</h2><div class="kpi">${fmt(lv?.salinas_204_bands?.median_ms, 3)} ms</div><div class="muted">CPU float32 • Salinas OA ${fmt(g1?.salinas?.test_oa)}</div></div>
+        <div class="card"><h2>SAR+HSI Fusion</h2><div class="kpi">${fmt(od?.latency_cpu_fp32?.median_ms, 3)} ms</div><div class="muted">CPU float32 • OA ${fmt(cal?.per_modality_attribution?.fusion?.oa)}</div></div>
+        <div class="card"><h2>SSL Gain (G2)</h2><div class="kpi">+${fmt(g2?.oa_gain, 3)}</div><div class="muted">Pretrained ${fmt(g2?.pretrained_linear_probe_oa)} vs rand ${fmt(g2?.random_init_linear_probe_oa)}</div></div>
+        <div class="card"><h2>Attention Stability</h2><div class="kpi">r = ${fmt(at?.cross_seed_stability_corr, 3)}</div><div class="muted">Suggestive attention, not causal</div></div>
+      `;
+
+      document.getElementById('gateCards').innerHTML = `
+        <div class="card"><h2>G0 Salinas Trust</h2><div class="muted">all_passed=${g0?.all_passed} • shared=${g0?.leakage?.evidence?.shared_patch_pixels} • SVM ${fmt(g0?.baseline_oa)}</div></div>
+        <div class="card"><h2>G3a SAR & Co-Reg</h2><div class="muted">SAR OA ${fmt(g3a?.sar_test_oa)} • coreg=${g3a?.coregistration?.passed} (${fmt(g3a?.coregistration?.shift_px, 1)} px)</div></div>
+        <div class="card"><h2>G3c Cloud Sweep</h2><div class="muted">0% ${fmt(g3c?.cloud_robustness_curve?.[0]?.oa)} → 100% ${fmt(g3c?.cloud_robustness_curve?.[4]?.oa)}</div></div>
+        <div class="card"><h2>G5 Change (Sanity)</h2><div class="muted">Synthetic R=${fmt(chg?.recall, 2)} P=${fmt(chg?.precision, 2)} • Real cand: ${chg?.real_pair_uninjected?.candidate_pixels}</div></div>
+        <div class="card"><h2>G6 Few-Shot (Ridge)</h2><div class="muted">5s ${fmt(fs?.curve?.[1]?.mean_oa)} • monotonic=${fs?.monotonic} (variance)</div></div>
+        <div class="card"><h2>G7 Text Ablation</h2><div class="muted">Fusion ${fmt(tf?.text_fusion_oa)} vs off ${fmt(tf?.image_only_oa)} (synthetic captions)</div></div>
+      `;
+
+      document.getElementById('techBenchTable').innerHTML = `
+        <tr><th>Checkpoint / Mode</th><th>Accuracy (OA)</th><th>Median Latency</th><th>P95 Latency</th><th>Note</th></tr>
+        <tr><td>spectral_vit.pt (204)</td><td>${fmt(g1?.salinas?.test_oa)}</td><td>${fmt(lv?.salinas_204_bands?.median_ms, 3)} ms</td><td>${fmt(lv?.salinas_204_bands?.p95_ms, 3)} ms</td><td>CPU float32</td></tr>
+        <tr><td>spectral_vit.pt (200)</td><td>${fmt(g1?.indian_pines?.test_oa)}</td><td>${fmt(lv?.indian_pines_200_bands?.median_ms, 3)} ms</td><td>${fmt(lv?.indian_pines_200_bands?.p95_ms, 3)} ms</td><td>CPU float32</td></tr>
+        <tr><td>fusion_augsburg.pt (FP32)</td><td>${fmt(od?.float32_test_oa)}</td><td>${fmt(od?.latency_cpu_fp32?.median_ms, 3)} ms</td><td>${fmt(od?.latency_cpu_fp32?.p95_ms, 3)} ms</td><td>CPU float32</td></tr>
+        <tr><td>fusion_augsburg.pt (INT8)</td><td>${fmt(od?.int8_test_oa)}</td><td>${fmt(od?.latency_cpu_int8?.median_ms, 3)} ms</td><td>${fmt(od?.latency_cpu_int8?.p95_ms, 3)} ms</td><td>No CPU speedup; no phone tested</td></tr>
+      `;
     }
 
-    loadDashboard();
-    loadPune();
+    async function loadHealth() {
+      const r = await fetch('/api/health');
+      const h = await r.json();
+      document.getElementById('techHealth').innerHTML = `
+        <div class="card"><h2>API Status</h2><div class="kpi">${h.status.toUpperCase()}</div><div class="muted">Device: ${h.device}</div></div>
+        <div class="card"><h2>Checkpoints</h2><div class="muted">fusion: ${h.checkpoints?.fusion_augsburg} • spectral_vit: ${h.checkpoints?.spectral_vit} • pretrained: ${h.checkpoints?.pretrained_vit}</div></div>
+      `;
+    }
+
+    async function loadAudit() {
+      const r = await fetch('/api/audit');
+      const data = await r.json();
+      const entries = data.entries || [];
+      document.getElementById('auditBody').innerHTML = entries.map(e => `
+        <tr><td>${e.timestamp}</td><td>${e.pixel_idx}</td><td>${e.opt_occluded}</td><td>${e.sar_occluded}</td><td>${e.pred_class}/${e.true_class}</td><td>${fmt(e.confidence, 3)}</td><td><span class="${badgeClass(e.triage_action)}">${e.triage_action}</span></td><td>${(e.conformal_set || []).join(',')}</td><td>${fmt(e.latency_ms, 2)}</td></tr>
+      `).join('');
+      const correctCount = entries.filter(e => e.correct === true).length;
+      const total = entries.length;
+      document.getElementById('directorAccSummary').textContent = total
+        ? `Live audit verification: ${correctCount} / ${total} CORRECT (${((correctCount / total) * 100).toFixed(1)}%)`
+        : 'No inference records yet. Run triage in Analyst or Soldier view.';
+      document.getElementById('directorAuditBody').innerHTML = entries.map(e => `
+        <tr><td>${e.timestamp}</td><td>#${e.pixel_idx}</td><td>Class ${e.pred_class}</td><td>Class ${e.true_class}</td><td><span class="badge ${e.correct ? 'badge-ok' : 'badge-err'}">${e.correct ? 'CORRECT' : 'INCORRECT'}</span></td><td>${fmt(e.confidence, 3)}</td><td>${e.triage_action}</td><td>${fmt(e.latency_ms, 2)}</td></tr>
+      `).join('');
+    }
+
+    async function loadPune() {
+      const r = await fetch('/api/pune');
+      if (!r.ok) return;
+      const pune = await r.json();
+      document.getElementById('puneNote').textContent = `Spectral adapter honesty: ${pune.spectral_mapping.note}`;
+      document.getElementById('puneGrid').innerHTML = (pune.aois || []).map(a => `
+        <div class="card" style="background:#080e1a;">
+          <div style="font-weight:700; margin-bottom:6px;">${a.name}</div>
+          <img src="/api/pune/${a.aoi_id}/overlay.png" alt="${a.name}" />
+          <div class="muted" style="margin-top:6px;">${a.date} • cloud ${fmt((a.cloud_cover || 0) * 100, 3)}%</div>
+        </div>`).join('');
+    }
+
+    async function runAsk(question) {
+      const box = document.getElementById('askAnswer');
+      const src = document.getElementById('askSources');
+      box.textContent = 'Querying full SentinelFusion pipeline...';
+      const r = await fetch('/api/nlp/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question }),
+      });
+      const d = await r.json();
+      box.textContent = d.answer || 'No answer returned.';
+      src.textContent = (d.sources && d.sources.length) ? `Sources: ${d.sources.join(', ')}` : '';
+      if (d.live_inference) {
+        applyInferToUI(d.live_inference);
+        loadAudit();
+      }
+    }
+
+    function quickAsk(q) {
+      document.getElementById('askInput').value = q;
+      runAsk(q);
+    }
+
+    document.getElementById('askBtn').addEventListener('click', () => runAsk(document.getElementById('askInput').value));
+    document.getElementById('askInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runAsk(document.getElementById('askInput').value);
+    });
+
+    async function loadScenarios() {
+      const r = await fetch('/api/scenarios');
+      if (!r.ok) return;
+      const scs = (await r.json()).scenarios || [];
+      window._scenarios = scs;
+      const sel = document.getElementById('scenarioSelect');
+      sel.innerHTML = scs.map(s => `<option value="${s.id}">${s.name} — ${s.aoi_id}</option>`).join('');
+    }
+
+    document.getElementById('injectScenarioBtn').addEventListener('click', async () => {
+      const id = document.getElementById('scenarioSelect').value;
+      if (!id) return;
+      const note = document.getElementById('scenarioNote');
+      note.textContent = 'Injecting real checkpoint inference...';
+      const r = await fetch('/api/scenarios/inject', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scenario_id: id }),
+      });
+      const d = await r.json();
+      if (d.inference) applyInferToUI(d.inference);
+      if (d.scenario) {
+        note.textContent = `Injected: ${d.scenario.expected_behavior}`;
+        addGlobeAnomaly({
+          label: d.scenario.name,
+          lat: d.scenario.lat ?? 18.52,
+          lon: d.scenario.lon ?? 73.85,
+          severity: d.mission?.stages?.DETECT?.nlp?.severity || 'HIGH',
+          detail: d.inference?.ai_narrative || d.scenario.description,
+          type: 'injected',
+        });
+        focusGlobeOn(d.scenario.lat ?? 18.52, d.scenario.lon ?? 73.85);
+      }
+      await loadMissions();
+      await loadAudit();
+    });
+
+    // --- OFFLINE 3D ORTHOGRAPHIC TACTICAL GLOBE ---
+    let globeRotLon = 73.85;
+    let globeRotLat = 18.52;
+    let globeRadius = 136;
+    let globeSpinning = true;
+    let globeDragging = false;
+    let dragStartX = 0, dragStartY = 0, dragStartLon = 0, dragStartLat = 0;
+    const globePins = [
+      { label: 'Pune Khadakwasla (S2 AOI)', lat: 18.43, lon: 73.77, severity: 'LOW', type: 'aoi' },
+      { label: 'Pune Lohegaon (S2 AOI)', lat: 18.58, lon: 73.92, severity: 'LOW', type: 'aoi' },
+      { label: 'Pune Mulshi (S2 AOI)', lat: 18.50, lon: 73.52, severity: 'LOW', type: 'aoi' },
+    ];
+    // Simplified continent outlines [lat, lon]
+    const CONTINENTS = [
+      [[70,-165],[70,-60],[50,-55],[25,-80],[15,-85],[25,-110],[55,-135],[70,-165]],
+      [[10,-75],[5,-35],[-20,-40],[-55,-68],[-40,-75],[-10,-78],[10,-75]],
+      [[70,-10],[65,40],[45,45],[36,-5],[50,-5],[70,-10]],
+      [[35,-10],[32,32],[12,50],[-34,20],[-5,10],[15,-16],[35,-10]],
+      [[65,40],[68,170],[40,145],[20,115],[8,78],[24,62],[45,45],[65,40]],
+      [[-12,130],[-20,152],[-38,145],[-32,115],[-12,130]],
+    ];
+
+    function pinColor(sev) {
+      if (sev === 'HIGH') return '#ef4444';
+      if (sev === 'MEDIUM') return '#f59e0b';
+      return '#38bdf8';
+    }
+
+    function renderGlobePinList() {
+      const el = document.getElementById('globePinList');
+      if (!el) return;
+      el.innerHTML = globePins.slice(0, 12).map(p => `
+        <div style="border-bottom:1px solid var(--border); padding:5px 0; display:flex; justify-content:space-between; gap:8px;">
+          <span><strong style="color:${pinColor(p.severity)};">●</strong> ${p.label}</span>
+          <span class="muted">${p.lat.toFixed(2)}°, ${p.lon.toFixed(2)}°</span>
+        </div>
+      `).join('');
+    }
+
+    function addGlobeAnomaly(pin) {
+      globePins.unshift(pin);
+      if (globePins.length > 18) globePins.pop();
+      renderGlobePinList();
+      if (window._satMap && window.L) {
+        const col = pinColor(pin.severity);
+        const mk = L.circleMarker([pin.lat, pin.lon], {
+          radius: pin.severity === 'HIGH' ? 9 : 7,
+          color: col,
+          fillColor: col,
+          fillOpacity: 0.75,
+          weight: 2,
+        }).addTo(window._satMap);
+        const detail = pin.detail ? `<br/><em>${pin.detail}</em>` : '';
+        mk.bindPopup(`<strong>${pin.label}</strong><br/>Severity: ${pin.severity}<br/>Location: ${pin.lat.toFixed(3)}°, ${pin.lon.toFixed(3)}°${detail}`).openPopup();
+        window._satMap.flyTo([pin.lat, pin.lon], 10, { duration: 0.8 });
+      }
+    }
+
+    function initSatMap() {
+      const el = document.getElementById('satMap');
+      const canvas = document.getElementById('globeCanvas');
+      if (!window.L) {
+        el.style.display = 'none';
+        canvas.style.display = 'block';
+        return;
+      }
+      const map = L.map('satMap').setView([18.52, 73.85], 10);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18,
+        attribution: 'Esri World Imagery',
+      }).addTo(map);
+      window._satMap = map;
+      globePins.forEach(p => {
+        const col = pinColor(p.severity);
+        L.circleMarker([p.lat, p.lon], { radius: 6, color: col, fillColor: col, fillOpacity: 0.7 })
+          .addTo(map)
+          .bindPopup(`<strong>${p.label}</strong><br/>Severity: ${p.severity}<br/>${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°`);
+      });
+    }
+
+    document.getElementById('modeSatBtn').addEventListener('click', () => {
+      document.getElementById('satMap').style.display = 'block';
+      document.getElementById('globeCanvas').style.display = 'none';
+      if (window._satMap) window._satMap.invalidateSize();
+    });
+    document.getElementById('modeGlobeBtn').addEventListener('click', () => {
+      document.getElementById('satMap').style.display = 'none';
+      document.getElementById('globeCanvas').style.display = 'block';
+    });
+    initSatMap();
+
+    function focusGlobeOn(lat, lon) {
+      globeRotLat = lat;
+      globeRotLon = lon;
+    }
+
+    function project3D(lat, lon, r, cx, cy) {
+      const d2r = Math.PI / 180;
+      const phi = lat * d2r, lam = lon * d2r;
+      const phi0 = globeRotLat * d2r, lam0 = globeRotLon * d2r;
+      const cosc = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lam - lam0);
+      const x = cx + r * Math.cos(phi) * Math.sin(lam - lam0);
+      const y = cy - r * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lam - lam0));
+      return { x, y, visible: cosc >= 0 };
+    }
+
+    function drawGlobe() {
+      const canvas = document.getElementById('globeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, r = globeRadius;
+      ctx.clearRect(0, 0, w, h);
+
+      // Sphere gradient + rim glow
+      const grad = ctx.createRadialGradient(cx - 40, cy - 45, 20, cx, cy, r);
+      grad.addColorStop(0, '#162b4d');
+      grad.addColorStop(1, '#070f1e');
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Graticule
+      ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+      ctx.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 10) {
+          const p = project3D(lat, lon, r, cx, cy);
+          if (p.visible) { if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y); }
+          else started = false;
+        }
+        ctx.stroke();
+      }
+      for (let lon = -180; lon < 180; lon += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -80; lat <= 80; lat += 8) {
+          const p = project3D(lat, lon, r, cx, cy);
+          if (p.visible) { if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y); }
+          else started = false;
+        }
+        ctx.stroke();
+      }
+
+      // Continents
+      ctx.fillStyle = 'rgba(34,197,94,0.16)';
+      ctx.strokeStyle = 'rgba(56,189,248,0.35)';
+      CONTINENTS.forEach(poly => {
+        ctx.beginPath();
+        let any = false;
+        poly.forEach(([lat, lon]) => {
+          const p = project3D(lat, lon, r, cx, cy);
+          if (p.visible) { if (!any) { ctx.moveTo(p.x, p.y); any = true; } else ctx.lineTo(p.x, p.y); }
+        });
+        if (any) { ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      });
+
+      // Pulsing anomaly pins
+      const pulse = (Date.now() % 1400) / 1400;
+      globePins.forEach(pin => {
+        const p = project3D(pin.lat, pin.lon, r, cx, cy);
+        if (!p.visible) return;
+        const col = pinColor(pin.severity);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4 + pulse * 14, 0, Math.PI * 2);
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 1 - pulse;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      });
+
+      if (globeSpinning) globeRotLon = (globeRotLon + 0.22) % 360;
+      requestAnimationFrame(drawGlobe);
+    }
+
+    document.getElementById('globeSpinBtn').addEventListener('click', (e) => {
+      globeSpinning = !globeSpinning;
+      e.target.textContent = globeSpinning ? 'Pause Spin' : 'Resume Spin';
+    });
+    document.getElementById('globePuneBtn').addEventListener('click', () => {
+      globeSpinning = false;
+      document.getElementById('globeSpinBtn').textContent = 'Resume Spin';
+      focusGlobeOn(18.52, 73.85);
+    });
+    document.getElementById('globeResetBtn').addEventListener('click', () => {
+      globeRadius = 136;
+      globeSpinning = true;
+      document.getElementById('globeSpinBtn').textContent = 'Pause Spin';
+      focusGlobeOn(18.52, 73.85);
+    });
+
+    const gCanvas = document.getElementById('globeCanvas');
+    gCanvas.addEventListener('pointerdown', (e) => {
+      globeDragging = true;
+      globeSpinning = false;
+      document.getElementById('globeSpinBtn').textContent = 'Resume Spin';
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartLon = globeRotLon;
+      dragStartLat = globeRotLat;
+      gCanvas.style.cursor = 'grabbing';
+      gCanvas.setPointerCapture(e.pointerId);
+    });
+    gCanvas.addEventListener('pointermove', (e) => {
+      if (!globeDragging) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      globeRotLon = (dragStartLon - dx * 0.45) % 360;
+      globeRotLat = Math.max(-75, Math.min(75, dragStartLat + dy * 0.35));
+    });
+    const endDrag = () => {
+      globeDragging = false;
+      gCanvas.style.cursor = 'grab';
+    };
+    gCanvas.addEventListener('pointerup', endDrag);
+    gCanvas.addEventListener('pointerleave', endDrag);
+    gCanvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      globeRadius = Math.max(95, Math.min(160, globeRadius - e.deltaY * 0.08));
+    }, { passive: false });
+
+    async function loadFeedSources() {
+      const r = await fetch('/api/feeds/sources');
+      if (!r.ok) return;
+      const data = await r.json();
+      const grid = document.getElementById('feedSourcesGrid');
+      const statusCls = (st) => st === 'ACTIVE_LOCAL' ? 'badge badge-ok' : (st === 'ACTIVE_LIVE' ? 'badge badge-ok' : 'badge badge-warn');
+      grid.innerHTML = (data.sources || []).map(s => `
+        <div class="card" style="background:#080e1a;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="pill">${s.modality}</span>
+            <span class="${statusCls(s.status)}" style="font-size:10px; padding:2px 8px;">${s.status.replace('_', ' ')}</span>
+          </div>
+          <div style="font-weight:700; font-size:13px; margin-bottom:4px;">${s.name}</div>
+          <div class="muted" style="margin-bottom:4px;">${s.free_tier || ''}</div>
+          <div class="muted">${s.detail}</div>
+          ${s.api_url ? `<div style="margin-top:6px; font-size:11px; word-break:break-all;"><a href="${s.api_url}" target="_blank" style="color:#38bdf8;">${s.api_url}</a></div>` : ''}
+        </div>
+      `).join('');
+    }
+    loadFeedSources();
+    renderGlobePinList();
+    requestAnimationFrame(drawGlobe);
+
+    async function loadScannerQueue() {
+      const r = await fetch('/api/scanner/queue');
+      if (!r.ok) return;
+      const st = await r.json();
+      renderScannerState(st);
+    }
+
+    async function syncScanner() {
+      const r = await fetch('/api/scanner/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      if (!r.ok) return;
+      const st = await r.json();
+      renderScannerState(st);
+    }
+
+    async function dismissThreat(eventId) {
+      await fetch('/api/scanner/dismiss', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event_id: eventId }),
+      });
+      await loadScannerQueue();
+    }
+
+    function renderScannerState(st) {
+      const envCloud = (typeof st.environment_cloud_pct === 'number')
+        ? ` • Pune Cloud (env, non-threat): ${st.environment_cloud_pct.toFixed(0)}%`
+        : '';
+      document.getElementById('scannerStats').textContent =
+        `Scanned: ${st.total_scanned} • Saved Threats: ${st.saved_count} • Discarded Benign: ${st.discarded_non_threats} • Next safe sync: ${st.next_allowed_sync_sec}s${envCloud}`;
+
+      const saved = st.saved_count || 0;
+      const benign = st.discarded_non_threats || 0;
+      const total = Math.max(1, saved + benign);
+      const savedPct = Math.round((saved / total) * 100);
+      const benignPct = Math.round((benign / total) * 100);
+      const srcPills = Object.entries(st.sources_status || {}).map(([k, v]) => {
+        const ok = v === 'OK';
+        const c = ok ? '#22c55e' : (String(v).includes('RATE') ? '#ef4444' : '#f59e0b');
+        return `<span class="pill" style="border-color:${c}; color:${c};">${k}: ${v}</span>`;
+      }).join('');
+
+      document.getElementById('scannerDiagram').innerHTML = `
+        <div style="background:#080e1a; border:1px solid var(--border); border-radius:8px; padding:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:5px;">
+            <span style="color:#f87171;">■ Saved Threats: ${saved} (${savedPct}%)</span>
+            <span style="color:#4ade80;">■ Discarded Benign: ${benign} (${benignPct}%)</span>
+          </div>
+          <div style="display:flex; height:12px; border-radius:999px; overflow:hidden; background:#1e293b;">
+            <div style="width:${savedPct}%; background:linear-gradient(90deg,#ef4444,#f59e0b);"></div>
+            <div style="width:${benignPct}%; background:#22c55e;"></div>
+          </div>
+          <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:4px;">${srcPills}</div>
+        </div>
+      `;
+
+      const grid = document.getElementById('analystQueueGrid');
+      const items = st.queue || [];
+      if (!items.length) {
+        grid.innerHTML = '<div class="muted">No saved threats in queue (benign items are discarded automatically).</div>';
+        return;
+      }
+      grid.innerHTML = items.map((it, idx) => {
+        const isHigh = it.severity === 'HIGH';
+        const col = isHigh ? '#ef4444' : '#f59e0b';
+        const bgTint = isHigh ? 'rgba(239,68,68,0.08)' : 'rgba(245,158,11,0.08)';
+        const hasCoords = typeof it.lat === 'number' && typeof it.lon === 'number';
+        const coordLabel = hasCoords ? `${it.lat.toFixed(2)}°, ${it.lon.toFixed(2)}°` : 'no coords';
+        const tx = hasCoords ? Math.round(32 + ((it.lon * 7) % 24) - 12) : 32;
+        const ty = hasCoords ? Math.round(32 + ((it.lat * 7) % 24) - 12) : 32;
+        const sevW = isHigh ? 92 : 58;
+        const focusBtn = hasCoords
+          ? `<button class="secondary" onclick="focusThreatOnMap(${it.lat}, ${it.lon}, ${idx})">Focus on Map</button>`
+          : '';
+        const newsArts = (it.news && Array.isArray(it.news.articles)) ? it.news.articles : [];
+        const newsHtml = newsArts.length
+          ? newsArts.map(a => `<div style="margin:3px 0;"><a href="${a.url}" target="_blank" style="color:#38bdf8;">${a.title}</a> <span class="muted">(${a.source || 'press'})</span></div>`).join('')
+          : '<div class="muted">No matching public news report found yet.</div>';
+        const zipBtn = it.archive_url
+          ? `<a class="secondary" href="${it.archive_url}" download style="text-decoration:none; display:inline-block; padding:6px 10px; border-radius:6px; background:#162238; border:1px solid #25344f; color:#e2e8f0; font-size:12px; font-weight:600;">⬇ .ZIP (95d)</a>`
+          : '';
+        return `
+        <div class="card" style="background:${bgTint}; border-left:4px solid ${col};">
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" style="flex-shrink:0; background:#050a14; border-radius:8px; border:1px solid ${col};">
+              <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+              <circle cx="32" cy="32" r="14" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+              <line x1="32" y1="4" x2="32" y2="60" stroke="rgba(148,163,184,0.2)" stroke-width="1" />
+              <line x1="4" y1="32" x2="60" y2="32" stroke="rgba(148,163,184,0.2)" stroke-width="1" />
+              <circle cx="${tx}" cy="${ty}" r="10" fill="none" stroke="${col}" stroke-opacity="0.55" stroke-width="1.5" />
+              <circle cx="${tx}" cy="${ty}" r="4.5" fill="${col}" />
+            </svg>
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px;">
+                <span class="pill">${it.source}</span>
+                <span class="badge ${isHigh ? 'badge-err' : 'badge-warn'}">${it.severity}</span>
+                <span class="pill" style="border-color:${it.opt_occluded ? '#f59e0b' : '#38bdf8'}; color:${it.opt_occluded ? '#fde68a' : '#bae6fd'};">${it.opt_occluded ? 'SAR FALLBACK' : 'EO+SAR'}</span>
+                <span class="pill">News: ${newsArts.length}</span>
+              </div>
+              <div style="font-weight:700; font-size:13.5px; color:#f8fafc;">${it.title}</div>
+              <div class="muted">${it.category || 'Anomaly'} • ${coordLabel}</div>
+            </div>
+          </div>
+          <div style="margin-bottom:8px;">
+            <div class="bar-label"><span class="muted">Threat Severity Signal</span><span style="color:${col}; font-weight:700;">${sevW}%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${sevW}%; background:${col};"></div></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; align-items:center;">
+            ${focusBtn}
+            ${zipBtn}
+            <button class="secondary" onclick="dismissThreat('${it.event_id}')">Dismiss</button>
+          </div>
+          <details>
+            <summary style="cursor:pointer; color:#38bdf8; font-size:12px;">View AI &amp; News brief</summary>
+            <div class="muted" style="margin-top:6px; line-height:1.4;">${it.what_happened || ''}</div>
+            <div style="margin-top:6px; font-size:12px;"><strong>Correlated News:</strong>${newsHtml}</div>
+            <div class="muted" style="margin-top:6px; line-height:1.4;">${it.ai_narrative || ''}</div>
+          </details>
+        </div>
+      `;
+      }).join('');
+      window._queueItems = items;
+    }
+
+    function focusThreatOnMap(lat, lon, idx) {
+      const it = (window._queueItems || [])[idx];
+      focusGlobeOn(lat, lon);
+      if (it) {
+        addGlobeAnomaly({ label: it.title, lat, lon, severity: it.severity, detail: it.ai_narrative, type: 'scanner' });
+      }
+      document.getElementById('satMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function loadArchives() {
+      const r = await fetch('/api/archives');
+      if (!r.ok) return;
+      const d = await r.json();
+      const box = document.getElementById('archivesList');
+      const items = d.archives || [];
+      if (!items.length) {
+        box.textContent = `No ZIP bundles yet (retention policy: ${d.retention_days || 95} days / 3+ months).`;
+        return;
+      }
+      box.innerHTML = items.slice(0, 12).map(a => `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:4px 0; border-bottom:1px solid var(--border); font-size:12px;">
+          <span><a href="${a.download_url}" download style="color:#38bdf8; font-weight:600;">⬇ ${a.filename}</a> (${(a.size_bytes / 1024).toFixed(1)} KB)</span>
+          <span class="muted">Retain until ${String(a.retain_until || '').slice(0, 10)}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('refreshArchivesBtn').addEventListener('click', () => loadArchives());
+    document.getElementById('syncScannerBtn').addEventListener('click', () => syncScanner().then(loadArchives));
+    setInterval(() => { syncScanner(); loadArchives(); }, 30000);
+    loadScannerQueue();
+    loadArchives();
+
+    loadResults(); loadHealth(); loadMissions(); loadPune(); loadAudit(); loadGlobalFeed(); loadScenarios();
   </script>
 </body>
 </html>

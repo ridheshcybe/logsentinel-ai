@@ -1,0 +1,116 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\definecolor{navy}{HTML}{0B132B}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slate}{HTML}{475569}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{}{0em}{}
+\setlist[itemize]{noitemsep,topsep=3pt,leftmargin=1.4em}
+\setlist[enumerate]{noitemsep,topsep=3pt,leftmargin=1.4em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{navy} SentinelFusion --- Technical Brief for DRDO}\\[6pt]
+  {\large\color{accent} Centre for Artificial Intelligence and Robotics (CAIR) / DYSL-AI}\\[6pt]
+  {\small\color{slate}
+    \textbf{Classification:} Unclassified / Public-Data Prototype \quad|\quad
+    \textbf{Maturity:} TRL-3/4 $\rightarrow$ Proposed TRL-5 Pilot \quad|\quad
+    \textbf{Tests:} 16 passed
+  }
+\end{center}
+
+\vspace{4pt}
+\noindent\fcolorbox{navy}{gray!6}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Submission Cover Note.} We submit \textbf{SentinelFusion}, an unclassified TRL-3/4 multimodal remote-sensing prototype built on public data with every metric generated automatically into auditable JSON logs (\texttt{ai/base/results/}), zero hardcoded console outputs, and 16 passing verification tests. Using wavelength-conditioned tokenization, a single shared checkpoint (\texttt{spectral\_vit.pt}) classifies both 204-band Salinas (OA 0.7181) and 200-band Indian Pines (OA 0.4658) with zero per-sensor retraining at 0.502\,ms / 0.501\,ms median single-sample CPU latency, while a separate modality-dropout fusion checkpoint (\texttt{fusion\_augsburg.pt}) fuses SAR and optical imagery (OA 0.8645, degrading gracefully to 0.7989 SAR-only under 100\% optical occlusion) at 0.655\,ms CPU latency. Rather than hide limitations, this brief leads with our central open finding --- val$\rightarrow$test distribution shift violates exchangeability and degrades both temperature scaling and split-conformal coverage by 5--6 points --- alongside honest reporting of raw SAR co-registration failure, few-shot sampling variance, and unbenchmarked mobile hardware. We request a scoped \textbf{6-month TRL-3/4 $\rightarrow$ TRL-5 pilot} (CARS / DIA-CoE / TDF format) comprising Indian multi-sensor EO/SAR imagery with real change events, one ruggedized embedded target platform (Jetson Orin / tactical x86 class), and analyst support for a blind trust study.
+\end{minipage}}
+
+\section{1. Executive Summary \& Core Technical Claim}
+SentinelFusion is an open, reproducible, multimodal remote-sensing intelligence stack built around \textbf{wavelength-conditioned tokenization}, \textbf{SAR--optical modality dropout}, \textbf{explicit uncertainty quantification}, and \textbf{evidence-backed evaluation}. To avoid overclaiming before a technical review board, we state our two proven checkpoint capabilities cleanly and separately:
+\begin{enumerate}
+  \item \textbf{Cross-Sensor Spectral Transfer (\texttt{spectral\_vit.pt}):} One shared ViT checkpoint, trained once with zero per-sensor retraining, classifies both \textbf{204-band Salinas} (OA 0.7181, Macro-F1 0.8098) and \textbf{200-band Indian Pines} (OA 0.4658, Macro-F1 0.4381) in \textbf{0.502\,ms} (204 bands) and \textbf{0.501\,ms} (200 bands) median single-sample CPU latency (\texttt{float32}).
+  \item \textbf{Cloud-Robust Multimodal Fusion \& Calibration (\texttt{fusion\_augsburg.pt}):} One SAR+HSI fusion checkpoint fuses dual-modality Augsburg data (OA 0.8645, Macro-F1 0.5627) versus optical-only (0.6605) and SAR-only (0.7989), runs in \textbf{0.655\,ms} median single-sample CPU latency (\texttt{float32}), and quantifies calibration under distribution shift honestly.
+\end{enumerate}
+
+\section{2. Verified Evidence Ledger (Exact Values From JSON)}
+\noindent{\footnotesize
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X l l@{}}
+\toprule
+\textbf{Gate} & \textbf{Capability / Test} & \textbf{Key Metrics (Exact JSON Values)} & \textbf{Status} & \textbf{JSON Source} \\
+\midrule
+G0 & Pipeline trust (Salinas, 9-px buffer) & Overfit 1.0000, shuffle F1 0.0244, shared px 0, classes 16/16; PCA+SVM 0.7202, CNN 0.7340 & PASS & \texttt{gate0.json} \\
+G1 & One model, 2 sensors (\texttt{spectral\_vit.pt}) & Salinas (204): OA 0.7181, F1 0.8098; IP (200): OA 0.4658, F1 0.4381 & PASS & \texttt{gate1.json} \\
+G1-Lat & \texttt{spectral\_vit.pt} CPU latency & 204 bands: 0.502\,ms (p95 0.578); 200 bands: 0.501\,ms (p95 0.548) & MEAS & \texttt{spectral\_vit\_lat.} \\
+G2 & SSL masked pretraining & Linear probe 0.6709 vs random 0.5439 (+0.1270 OA), MSE 0.0304 & PASS & \texttt{gate2.json} \\
+G3a & SAR baseline \& co-reg (Augsburg) & SAR OA 0.8211, F1 0.4432; FFT co-reg \texttt{false} (shift 110.46\,px) & HONEST & \texttt{gate3a.json} \\
+G3c & Modality dropout \& cloud sweep & Cloud 0/25/50/75/100\% OA: 0.8645 / 0.8469 / 0.8302 / 0.8141 / 0.7989 & PASS & \texttt{gate3c.json} \\
+G4 & Temp.\ scaling (15 bins) & $T=0.9190$; ECE 0.0537 $\rightarrow$ 0.0636; fusion 0.8645 $>$ SAR 0.7989 $>$ opt 0.6605 & HONEST & \texttt{calibration.json} \\
+PUNE & Real Sentinel-2 L2A (5 AOIs, 10\,m) & 4 measured / 200 imputed bands (B02/B03/B04/B08), cloud $<0.01\%$ & INGEST & \texttt{pune.json} \\
+G5 & Change detection (sanity + real pair) & Synthetic injection: R=1.0000, P=1.0000, coreg \texttt{true}; un-injected real pair: 4096/4096 candidates & SANITY & \texttt{change.json} \\
+G6 & Few-shot (IP, Ridge, 5 seeds) & 1s 0.262$\pm$0.024, 5s 0.283$\pm$0.039, 10s 0.273$\pm$0.039, 20s 0.334$\pm$0.024 & VAR & \texttt{fewshot.json} \\
+G7 & Text/OSINT (synthetic captions) & Text-off ablation: fusion 0.9024 vs text-off 0.8510 (drop 0.0514) & ARCH & \texttt{text\_fusion.json} \\
+G8 & Split-conformal coverage & 0.80$\rightarrow$0.7395, 0.85$\rightarrow$0.7809, 0.90$\rightarrow$0.8508, 0.95$\rightarrow$0.8927 & FINDING & \texttt{conformal.json} \\
+G9 & On-device readiness (INT8 vs FP32) & FP32 0.8645, INT8 0.8648 (+0.0003); CPU 0.655 vs 0.974\,ms; MPS 2.196\,ms & READY & \texttt{ondevice.json} \\
+G10 & Explainability attention \& stability & Opt 0.1096, SAR 0.3437; $r=0.9980$; SAR-ablated opt 0.3339 & PASS & \texttt{attribution.json} \\
+STAGE & Cold offline 4-beat demo & All 4 beats passed in 3.57\,s (under 4-minute target) & PASS & \texttt{stage.json} \\
+\bottomrule
+\end{tabularx}}
+
+\section{3. Key Diagnostic Figures}
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.47\textwidth]{figures/cloud_robustness.png}\hfill
+  \includegraphics[width=0.47\textwidth]{../ai/base/results/attribution_overlay.png}
+  \caption{Left: Augsburg fusion cloud-robustness curve (0\%$\rightarrow$100\% optical occlusion, SAR always on). Right: Per-modality \emph{attention} (suggestive, not causal evidence); cross-seed stability $r=0.9980$.}
+\end{figure}
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{figures/reliability_diagram.png}\hfill
+  \includegraphics[width=0.48\textwidth]{../ai/base/results/conformal_coverage.png}
+  \caption{Left: 15-bin reliability diagram before/after temperature scaling ($T=0.9190$). Right: Split-conformal empirical vs.\ target coverage on Augsburg test set showing the 5--6 point exchangeability gap.}
+\end{figure}
+
+\section{4. Honest Gaps \& Failure Ledger (What Is Not Solved)}
+\begin{enumerate}
+  \item \textbf{Cross-Cutting Calibration Finding (G3c, G4, G8):} \emph{Temperature scaling and conformal prediction both assume exchangeability; the remote-sensing val$\rightarrow$test shift violates it, degrading calibration by 5--6 points. We quantify this rather than tune it away, and treat cross-domain calibration as the central open problem.}
+  \item \textbf{Raw SAR--Optical Co-Registration (G3a):} Naive cross-modal FFT phase correlation on speckled raw SAR vs.\ HSI fails (\texttt{shift\_px} $=110.46$, \texttt{passed=false}). Operational scenes require learned or metadata-guided registration.
+  \item \textbf{Few-Shot Sampling Variance (G6):} Even with regularized \texttt{RidgeClassifier(alpha=10.0)} across 5 seeds, 10-shot (0.273) dips slightly below 5-shot (0.283). Small support sets remain high-variance.
+  \item \textbf{Synthetic Injection \& Public Text (G5, G7):} Change 1.0/1.0 is strictly a \textbf{synthetic injection sanity check} (never printed without that label). Text fusion uses \textbf{synthetic public captions} --- architecture proof, not classified OSINT.
+  \item \textbf{Edge Speedup \& Mobile Hardware (G9):} Dynamic INT8 matches FP32 accuracy (+0.0003) without CPU speedup (0.974 vs.\ 0.655\,ms) at this model size. Claim is \textbf{on-device readiness}; no mobile device has been tested yet.
+\end{enumerate}
+
+\section{5. Five-Phase DRDO Roadmap}
+\noindent{\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\textbf{Phase} & \textbf{Horizon} & \textbf{Technical Scope} & \textbf{Exit Gate} \\
+\midrule
+Phase 1 & Weeks 1--4 & Freeze gates, benchmark attached edge CPU, swap synthetic captions for open OSINT feeds & Frozen TRL-4 baseline + edge latency JSON \\
+Phase 2 & Months 1--3 & Indian theatre imagery (S1/S2, Cartosat-class); real historical change events & Real-event change P/R + domain-shift calibration \\
+Phase 3 & Months 3--6 & Multi-sensor field trial (UAV EO/SAR); operational zero-retraining transfer & Cross-sensor transfer + registration budget \\
+Phase 4 & Months 6--9 & Air-gapped on-prem integration: RBAC, audit logging, blind analyst trust study & Analyst triage accuracy \& trust report \\
+Phase 5 & Months 9--12 & Ruggedized embedded target (Jetson Orin / tactical x86) & TRL-6 hardware-in-the-loop dossier \\
+\bottomrule
+\end{tabularx}}
+
+\section{6. The Scoped Ask --- 6-Month TRL-3/4 $\rightarrow$ TRL-5 Pilot}
+Structured as a \textbf{CARS / DIA-CoE / TDF-style engagement} covering Phases 2--3:
+\begin{enumerate}
+  \item \textbf{Data Access:} Curated Indian multi-sensor EO/SAR imagery (Sentinel-1/2 and Cartosat-class) with real historical change events.
+  \item \textbf{Target Edge Platform:} One ruggedized embedded target (Jetson Orin class or tactical x86) for a verified latency/power/accuracy envelope.
+  \item \textbf{Analyst Support:} One CAIR / DYSL-AI analyst for a blind trust study evaluating calibrated accept/reject/escalate decisions and attention overlays.
+\end{enumerate}
+\noindent\textbf{\color{amber}Explicit Non-Claims:} No battlefield or counterfactual prediction, no SOTA leaderboard claim, no solved raw SAR registration, and no clean zero-shot transfer from 204-band airborne HSI to 4-band Sentinel-2.
+
+\end{document}

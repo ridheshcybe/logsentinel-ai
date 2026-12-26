@@ -1,0 +1,23 @@
+{
+  "dataset": "augsburg",
+  "quantization": "dynamic_int8_linear",
+  "claim": "on-device readiness",
+  "speedup_note": "At this model size INT8 matches float32 accuracy but does not speed up CPU inference; no mobile device tested.",
+  "float32_test_oa": 0.8644706125133814,
+  "int8_test_oa": 0.8647801581262172,
+  "oa_delta": 0.0003095456128358043,
+  "latency_cpu_fp32": {
+    "median_ms": 0.6552079976245295,
+    "p95_ms": 0.7525042034103535
+  },
+  "latency_cpu_int8": {
+    "median_ms": 0.9741669964569155,
+    "p95_ms": 1.1730500034900613
+  },
+  "latency_mps_fp32": {
+    "median_ms": 2.195874501921935,
+    "p95_ms": 3.477266649133526
+  },
+  "phone_benchmark": "not_measured_no_device_attached",
+  "caveat": "Quantization accuracy cost is reported explicitly; mobile phone latency was not measured on this host."
+}

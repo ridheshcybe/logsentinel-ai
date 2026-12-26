@@ -1,0 +1,19 @@
+{
+  "dataset": "augsburg+synthetic_public_captions",
+  "text_encoder": "deterministic_hashed_ngram_64d",
+  "caption_noise_prob": 0.25,
+  "device": "mps",
+  "seed": 42,
+  "headline_evidence": {
+    "type": "text_off_ablation",
+    "fusion_oa": 0.9023770523519018,
+    "text_off_oa": 0.8510182760888911,
+    "ablation_drop": 0.051358776263010664
+  },
+  "image_only_oa": 0.8510182760888911,
+  "text_only_oa": 0.786258754336863,
+  "text_fusion_oa": 0.9023770523519018,
+  "text_gain": 0.051358776263010664,
+  "passed": true,
+  "caveat": "Trained on synthetic public captions, not classified OSINT; architecture proof only."
+}

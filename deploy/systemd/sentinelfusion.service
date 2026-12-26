@@ -1,0 +1,19 @@
+[Unit]
+Description=SentinelFusion 24/7 EO/SAR/NLP Scanner & Console
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sentinelFusion
+Environment=PYTHONPATH=/opt/sentinelFusion
+Environment=SF_HOST=0.0.0.0
+Environment=SF_PORT=8000
+Environment=SF_BACKGROUND_SCAN=1
+Environment=SF_RETENTION_DAYS=95
+ExecStart=/opt/sentinelFusion/.venv/bin/python ai/base/api/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

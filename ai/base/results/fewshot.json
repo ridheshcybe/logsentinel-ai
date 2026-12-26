@@ -1,0 +1,78 @@
+{
+  "dataset": "indian_pines",
+  "device": "mps",
+  "checkpoint": "ai/base/checkpoints/pretrained_vit.pt",
+  "shots": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "random_chance": 0.0625,
+  "curve": [
+    {
+      "shots_per_class": 1,
+      "mean_oa": 0.26179811749432,
+      "std_oa": 0.027311437470762038,
+      "ci95_half_width": 0.023939530453160666,
+      "seed_oas": [
+        0.2947095098993833,
+        0.2726387536514119,
+        0.2177864329763064,
+        0.24472573839662448,
+        0.27913015254787404
+      ]
+    },
+    {
+      "shots_per_class": 5,
+      "mean_oa": 0.28302499188575136,
+      "std_oa": 0.04447200485557638,
+      "ci95_half_width": 0.03898143097348565,
+      "seed_oas": [
+        0.3313859136643947,
+        0.27198961376176567,
+        0.3197013956507627,
+        0.20512820512820512,
+        0.2869198312236287
+      ]
+    },
+    {
+      "shots_per_class": 10,
+      "mean_oa": 0.2731580655631288,
+      "std_oa": 0.04486425517698032,
+      "ci95_half_width": 0.03932525353956494,
+      "seed_oas": [
+        0.20967218435572865,
+        0.2697176241480039,
+        0.3479389808503733,
+        0.28334956183057447,
+        0.25511197663096397
+      ]
+    },
+    {
+      "shots_per_class": 20,
+      "mean_oa": 0.33385264524505026,
+      "std_oa": 0.02704242297995313,
+      "ci95_half_width": 0.02370372885531523,
+      "seed_oas": [
+        0.33820188250567995,
+        0.35443037974683544,
+        0.36968516715352157,
+        0.30996429730606945,
+        0.29698149951314506
+      ]
+    }
+  ],
+  "monotonic": false,
+  "five_shot_beats_random": true,
+  "passed": false,
+  "variance_note": "Non-monotonicity reflects small-support sampling variance, not a trend.",
+  "caveat": "Small support sets are high-variance; 95% confidence bands are reported across 5 seeds."
+}
