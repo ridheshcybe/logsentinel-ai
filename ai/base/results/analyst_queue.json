@@ -220,5 +220,77 @@
     "archive_zip": "threat_usgs_us7000u8sg_20261227T091501Z.zip",
     "archive_url": "/api/archives/threat_usgs_us7000u8sg_20261227T091501Z.zip",
     "retain_until": "2027-04-01T09:15:01+00:00"
+  },
+  {
+    "event_id": "usgs:us7000u8wa",
+    "source": "USGS Seismic",
+    "title": "M 4.7 - Banda Sea",
+    "category": "Earthquake",
+    "severity": "MEDIUM",
+    "lat": -6.5956,
+    "lon": 129.8352,
+    "detected_at": "2026-12-27T20:56:33+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "Earthquake: M 4.7 - Banda Sea",
+    "nlp": {
+      "text": "Earthquake: M 4.7 - Banda Sea",
+      "token_count": 6,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "9d254cdc2c276f9f",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    },
+    "what_happened": "Detected Earthquake: M 4.7 - Banda Sea (USGS Seismic at -6.60\u00b0, 129.84\u00b0). Sensor posture: Dual EO+SAR active. Correlated 5 public news report(s) via Google News RSS; top headline: \"Deep 5.5-magnitude earthquake strikes Banda Sea - Newswav\" (Newswav).",
+    "news": {
+      "query": "4.7 Banda Sea Earthquake",
+      "provider": "Google News RSS",
+      "status": "ok",
+      "fetched_at": "2026-12-27T20:56:33+00:00",
+      "articles": [
+        {
+          "title": "Deep 5.5-magnitude earthquake strikes Banda Sea - Newswav",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN2t6akQ3ajFQS3hGRlh5cmEyMlBCWnRqY09TZ0VqZ1pNWHZ5Z1MxWC1iVUtoSFBwZmV6dEw3eFB1UlFzTHRaWUZLU3RiSjhTbnExTi1wSklNaXBzSFVTQnZfQllXT1pWRVhJZmtNdG5RaFAzS1Y3RmdhM0lDZVR3blRzZ0Z4OGdBQ3VpTmNSZU5sUQ?oc=5",
+          "published_at": "Sun, 27 Dec 2026 02:10:00 GMT",
+          "source": "Newswav"
+        },
+        {
+          "title": "Was that an earthquake in Darwin? Yes, a magnitude 6.8 quake deep under the Banda Sea on Saturday night - Nacionale",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWE5SM09zck9TVEVUVkdxODJhLVNDUmkyOGxGZmFlVHFRLWFsRm9zOHhpM0V6NW5PSUw1czVTbnlLeXJ2SHZUcXU3elpWWDRPcGptU2djRzMxaUkxS1k2N0ZNYUh1OERmcV8tQUFDM3RPdTVCSkZsWGpFLWV3NnQtTEZNMS05Zjh2UHptUWpsamZNNTQyVVZHSmJmYndEbUxad1ZnREw2dGF4MTZSdE9CUHhLUzlISnhfS0E?oc=5",
+          "published_at": "Sat, 21 Nov 2026 08:00:00 GMT",
+          "source": "Nacionale"
+        },
+        {
+          "title": "5 earthquakes in under 8 hours put the Pacific Ring of Fire in focus - FOX Weather",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHFUZk42bHRYYlJvUmZ2OEZ5eWtzR2h0eW4wT0FYbXh2b0lkNFFDTXZIV0YzYS1xZG9TaXBhc3JOMkJtelZRR2ZCVEJNWlJ2dWdNcExjM1Y1ZV9ERUhvQnFMTm1pOWN1ZmtaRGtmUlJScWd0N2lGRDU5b0NWVE16QVZkTjNBS1hqb2tFZtIBkgFBVV95cUxQMTQtODRyRDhlWC1Qb0lXTVZJbXFSUlF3ZV9neWZvSmFndTkxRGpuNC15dkpXanpnQWI0TkJBNWhoaGozQ3A3bzBnOGs1eExPdDRNb0JHMVFLeXVkSFJfUlpnUXYwb0xaYXRYbHZwZElzVTB6bUU5QVZBbTdYWW9SaGhZbFh2akpCYXlIZDVoRTdRdw?oc=5",
+          "published_at": "Tue, 08 Dec 2026 08:00:00 GMT",
+          "source": "FOX Weather"
+        },
+        {
+          "title": "Why does Darwin keep feeling earthquakes? Two big Banda Sea quakes in five days, and what comes next - Nacionale",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQV0tJd3JPRHFfN2dOYUJYcUlWTV95eGpidnF5Ul9XT3dJeXJyTlpWel9saWxaRXlGQThocUVfMktRdF9FN2h3c2o0ZDFfeU9hQWhsYkEtUVpmYzV6V21lWjI0aXJ1eDhUUVlGT0JlcFRwUS1UOHFYd29WcWxWOFV0UE1JMEtTc1pQOHBCaXdaVW9ObzQ2V3NFUFNjeTQ2NnBySTduRUZHNDl3a1Q0U0ZCMHh3?oc=5",
+          "published_at": "Sat, 21 Nov 2026 08:00:00 GMT",
+          "source": "Nacionale"
+        },
+        {
+          "title": "Strong M6.4 earthquake hits Banda Sea, Indonesia - The Watchers - Watching the world evolve and transform",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdVVpa0lqekwtOVFoZVFDSGhzUndaQnhxV2R6WlJES1BxV2NuNWtHNjZIQ1JVM0liZ1BPcnM5NG1OdGVHMFVNUncwaEk1RFpSNGtLSXVtekxKRTRVU3k0TWtoUXluSzZlRGFZWWh4YmNLMThpdVBJUFZwMkd2eUo2LWxjT1RPaE15?oc=5",
+          "published_at": "Sun, 25 Mar 2018 07:00:00 GMT",
+          "source": "The Watchers - Watching the world evolve and transform"
+        }
+      ]
+    },
+    "archive_zip": "threat_usgs_us7000u8wa_20261227T205633Z.zip",
+    "archive_url": "/api/archives/threat_usgs_us7000u8wa_20261227T205633Z.zip",
+    "retain_until": "2027-04-01T20:56:33+00:00"
   }
 ]
