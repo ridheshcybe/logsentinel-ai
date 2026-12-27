@@ -148,5 +148,77 @@
       "embedding_id": "7fc1a1e5de2592af",
       "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
     }
+  },
+  {
+    "event_id": "usgs:us7000u8sg",
+    "source": "USGS Seismic",
+    "title": "M 5.0 - South Sandwich Islands region",
+    "category": "Earthquake",
+    "severity": "MEDIUM",
+    "lat": -60.0381,
+    "lon": -27.9694,
+    "detected_at": "2026-12-27T09:15:01+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "Earthquake: M 5.0 - South Sandwich Islands region",
+    "nlp": {
+      "text": "Earthquake: M 5.0 - South Sandwich Islands region",
+      "token_count": 8,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "fc9d1d8d9c81da1a",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    },
+    "what_happened": "Detected Earthquake: M 5.0 - South Sandwich Islands region (USGS Seismic at -60.04\u00b0, -27.97\u00b0). Sensor posture: Dual EO+SAR active. Correlated 5 public news report(s) via Google News RSS; top headline: \"Magnitude 5.4 earthquake strikes South Sandwich Islands region - Apa.az\" (Apa.az).",
+    "news": {
+      "query": "5.0 South Sandwich Islands region Earthquake",
+      "provider": "Google News RSS",
+      "status": "ok",
+      "fetched_at": "2026-12-27T09:15:01+00:00",
+      "articles": [
+        {
+          "title": "Magnitude 5.4 earthquake strikes South Sandwich Islands region - Apa.az",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRlRVRE5TTjdDeHNIMXpBakhSQ2hVaEJiWG5CNHc4Y1BOYU1wQ1FjVXV5RFE0NE1XWXozZko5LU40Nm5sdkhjWkxWX0g3ZWtBa1dFMVEwdXRURlpFWUJoMFpBVGVlUzNSSjROdmszQ2llR0FsVzBPTFFjS24wSUxma2FqT3ZRTVoxaHBYVHpwb0lvTkNEbFE?oc=5",
+          "published_at": "Sun, 27 Dec 2026 03:13:00 GMT",
+          "source": "Apa.az"
+        },
+        {
+          "title": "Catastrophic M7.5 earthquake strikes northern Venezuela - Earthquake Insights",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMTVuV0twRXVsbmx6MHA5dnp2V25XYWhnLTZBNlpNeV80SnhaNDk3cTJmaVVIOFdJOFViYWtKaURhQ3lQeUVvNzlfVTRLZC1ZZEM4bVlGczJrOV9fR2RsZDVHUzhwWWdKcXZ3dnRrTmh5TmRpaWg3bkJYMFowcEpHRC11WQ?oc=5",
+          "published_at": "Wed, 24 Jun 2026 07:00:00 GMT",
+          "source": "Earthquake Insights"
+        },
+        {
+          "title": "A major, 7.1-magnitude earthquake struck in the South China Sea on Sunday, according to the USGS. - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRVUzb0JlR2c2OUIyeks5UjBpSTNQMHJPTFRDVktEV0dPMUVZUXdLNXBGdXpSbHNQc2c5eFNoN0NNeWpFd3FkR0VpVlBtS0dmMThjYzU5SFZMMldOdUVZbXRJUHNMZ2NJdWZTaXNOMERjZ0ZBTFFTMWRYS25QWHVJdVBhbjUySU1vZ0hROGJSLWVQQzh2ZjdtVGJzTGFjN3NWQlBMaENFLURmUlFuc1l0TWdOQk1UbEloeUNCRGc2b0VaamxsYXJheVBDWm9kXzlIZGFR?oc=5",
+          "published_at": "Sun, 22 Feb 2026 08:00:00 GMT",
+          "source": "Facebook"
+        },
+        {
+          "title": "The complex rupture evolution of the long and slow, tsunamigenic 2021 South Sandwich Islands earthquake - Nature",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9SeUR5RUktcVNYTFpnX3doVUpkYlExTUNRVzZ0Qm1uZnZScThvQjdXMnpVZndyZ1U2RklxM2xGUmdCRjFLR3h6M00xZi05RHNtTTlDQ1RHcTV0d3RuZnpZ?oc=5",
+          "published_at": "Wed, 21 May 2025 07:00:00 GMT",
+          "source": "Nature"
+        },
+        {
+          "title": "30 earthquakes in Israel over past 6 weeks - TV7 Israel News",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5qcVRsOWZuNmVuTkNSMkw4ZTBSdzRRd3dVRU9lQnduc0pqQVh5SUhzeFpLOUFPTnhYNDlVb28yTXNHRzllZFp6Qy1WajN1TGxYZmQ2MTVWdTRBTUtvWUlqRDlsTi1aUVR0LVQ0SURfVTl0VXJiUy1waXhsaDNFQQ?oc=5",
+          "published_at": "Thu, 03 Sep 2020 07:00:00 GMT",
+          "source": "TV7 Israel News"
+        }
+      ]
+    },
+    "archive_zip": "threat_usgs_us7000u8sg_20261227T091501Z.zip",
+    "archive_url": "/api/archives/threat_usgs_us7000u8sg_20261227T091501Z.zip",
+    "retain_until": "2027-04-01T09:15:01+00:00"
   }
 ]
