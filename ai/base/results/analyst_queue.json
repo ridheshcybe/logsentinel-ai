@@ -292,5 +292,77 @@
     "archive_zip": "threat_usgs_us7000u8wa_20261227T205633Z.zip",
     "archive_url": "/api/archives/threat_usgs_us7000u8wa_20261227T205633Z.zip",
     "retain_until": "2027-04-01T20:56:33+00:00"
+  },
+  {
+    "event_id": "usgs:us7000u91j",
+    "source": "USGS Seismic",
+    "title": "M 4.5 - 18 km ESE of Jurm, Afghanistan",
+    "category": "Earthquake",
+    "severity": "MEDIUM",
+    "lat": 36.8105,
+    "lon": 71.0275,
+    "detected_at": "2026-12-28T18:41:46+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "Earthquake: M 4.5 - 18 km ESE of Jurm, Afghanistan",
+    "nlp": {
+      "text": "Earthquake: M 4.5 - 18 km ESE of Jurm, Afghanistan",
+      "token_count": 10,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "a327f9d60140542a",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    },
+    "what_happened": "Detected Earthquake: M 4.5 - 18 km ESE of Jurm, Afghanistan (USGS Seismic at 36.81\u00b0, 71.03\u00b0). Sensor posture: Dual EO+SAR active. Correlated 5 public news report(s) via Google News RSS; top headline: \"Two Consecutive Earthquakes Strike Afghanistan - KabulNow\" (KabulNow).",
+    "news": {
+      "query": "4.5 18 km ESE of Jurm Afghanistan Earthquake",
+      "provider": "Google News RSS",
+      "status": "ok",
+      "fetched_at": "2026-12-28T18:41:47+00:00",
+      "articles": [
+        {
+          "title": "Two Consecutive Earthquakes Strike Afghanistan - KabulNow",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNUkQ5U0ZwSlFuS1hHRXRjS0NjTWk2Wm8yZWd6UmU1cS1sT3M0UURfeUFCS2dzSmU3TXR2ZV82UHRqNjZiS21hclM2Skt1RW42YUx6V1lRRndiRUp6MFhhNTNvRXNKZjlvUkxFaW5haEZHbnRXb2IxQVVLMUZzM1VleFFR?oc=5",
+          "published_at": "Sat, 18 Apr 2026 07:00:00 GMT",
+          "source": "KabulNow"
+        },
+        {
+          "title": "Moderate mag. 4.5 earthquake - 33 km east of Jurm, Badakhshan, Afghanistan, on Monday, Dec 28, 2026, at 10:17 pm (GMT +4:30) - Volcano Discovery",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWUItdVdWVUJNenFra0t6QkMzT2xMbVZMMGw0WWFTUlRPYmMxREJENUZFeXJ0NHd3S0pKa0ZmdmZPRUdDdndBTk11T2pWTno2Wm9MTVd5MlA1aGZmVGpkcVZEbzRfaTNsR3FYaU9vSXc0UnRBbEM3VkJMTWJWd3VOTGpsQTBLNHVTQlhDREZ0dHctN3hvLXBOUG1rbEJYYVR3TlpQNUNOWVFOejBjdEZtd2t1Um1mbzhraHVDY2N5d1NWQXlmb0pR?oc=5",
+          "published_at": "Mon, 28 Dec 2026 17:49:26 GMT",
+          "source": "Volcano Discovery"
+        },
+        {
+          "title": "Moderate mag. 4.5 earthquake - 95 km south of Baharak, Badakhshan, Afghanistan, on Thursday, Dec 24, 2026, at 09:30 pm (GMT +4:30) - Volcano Discovery",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaE4tQ3J1bGhVV2ZYa2FoTEg0bDE4Ujd2SnZPQlU0czJfV0lrWHlIbUpFZzhNendEVXFBOUNlT3RPN24wcFdqRjFDMlBCaS00NVdnLTNsMUlFVVBUeXo4RkM4V2hna3ZrSnppR0tXLVdJUUpGN1hULTgtVk1zZkwxMG9DM0xERUd4NjU4a1ZiQVV0NWNNMmxkV0E4amdmYzJiVlF6aTM4NnlZeDJ6UkY0WFJuZkl0Vy16YUE3UnBFaWZVVms?oc=5",
+          "published_at": "Thu, 24 Dec 2026 17:10:49 GMT",
+          "source": "Volcano Discovery"
+        },
+        {
+          "title": "Strong mag. 5.0 earthquake - 101 km south of Baharak, Badakhshan, Afghanistan, on Sunday, Nov 15, 2026, at 10:18 pm (GMT +4:30) - Volcano Discovery",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWFVlRC1UcmN1MENMNXladlBPajJzSjVZSWZ3MFBsUGw4czZEWDNZRE1WU2R2NUlGaEtBbkFBOGNYODE1bXFVTV8wYm5PV25RM2dPeEpiWEoxMmV1SzktXzF3cFZWcTlOYXVpaEVzRHRTeWpZNjh4SVg3eXBUb2JZaUdzbXNoM01VeHVhRURqS3Z2dlN2UlVOUnJKMTd4WDcxRTVLNnJLaHdlcVQzRFZNQ2Y4cGxtRnE0a3BHOExB?oc=5",
+          "published_at": "Sun, 15 Nov 2026 08:00:00 GMT",
+          "source": "Volcano Discovery"
+        },
+        {
+          "title": "Light mag. 3.4 earthquake - 49 km southeast of Jurm, Badakhshan, Afghanistan, on Thursday, Dec 24, 2026, at 09:55 pm (GMT +4:30) - Volcano Discovery",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeWFzbWNtb0RlcXItdWFYVnNmQkNqNHhzN0lydWduSHRZNS1BVUZtVWNPZTIyRXVqSV9fWTd0aWRQYmJNeXZ5V2M1NGpfRm9LVXZsUU5qWTFBYXJrNDlEZ0dFUFlkNGNrQkJTNlhMdmN6U0NCLVlYUzNmZElsZHB1bW9VTTZkQXpaZWVEVDNrUWNtMDVHLUItdmJjbTJIQV9rY1hwTHhCcXZ1cF8xUm9pbXhPZHotNDQ3bWtJNnB3djk?oc=5",
+          "published_at": "Thu, 24 Dec 2026 17:38:04 GMT",
+          "source": "Volcano Discovery"
+        }
+      ]
+    },
+    "archive_zip": "threat_usgs_us7000u91j_20261228T184147Z.zip",
+    "archive_url": "/api/archives/threat_usgs_us7000u91j_20261228T184147Z.zip",
+    "retain_until": "2027-04-02T18:41:47+00:00"
   }
 ]
