@@ -436,5 +436,53 @@
     "archive_zip": "threat_usgs_us7000u983_20261229T174554Z.zip",
     "archive_url": "/api/archives/threat_usgs_us7000u983_20261229T174554Z.zip",
     "retain_until": "2027-04-03T17:45:54+00:00"
+  },
+  {
+    "event_id": "eonet:EONET_27421",
+    "source": "NASA EONET",
+    "title": "Prescribed Fire RX - Spruce 2, Saguache, Colorado",
+    "category": "Wildfires",
+    "severity": "MEDIUM",
+    "lat": 38.001956,
+    "lon": -106.524031,
+    "detected_at": "2026-12-31T16:02:12+00:00",
+    "opt_occluded": false,
+    "ai_narrative": "Wildfires: Prescribed Fire RX - Spruce 2, Saguache, Colorado",
+    "nlp": {
+      "text": "Wildfires: Prescribed Fire RX - Spruce 2, Saguache, Colorado",
+      "token_count": 9,
+      "threat_category": "general_recon",
+      "severity": "LOW",
+      "matched_terms": [],
+      "category_scores": {
+        "armor/convoy": 0,
+        "air_activity": 0,
+        "infrastructure_change": 0,
+        "weather_occlusion": 0,
+        "general_recon": 0
+      },
+      "aoi_hint": "pune_khadakwasla",
+      "nlp_confidence": 0.45,
+      "embedding_id": "9ab90daf3bc8cb8d",
+      "caveat": "Offline prototype NLP on public/synthetic text, not classified OSINT."
+    },
+    "what_happened": "Detected Wildfires: Prescribed Fire RX - Spruce 2, Saguache, Colorado (NASA EONET at 38.00\u00b0, -106.52\u00b0). Sensor posture: Dual EO+SAR active. Correlated 1 public news report(s) via Google News RSS; top headline: \"MAP: Where Colorado wildfires are burning - Colorado Springs Gazette\" (Colorado Springs Gazette).",
+    "news": {
+      "query": "Prescribed Fire RX Spruce Saguache Colorado Wildfires",
+      "provider": "Google News RSS",
+      "status": "ok",
+      "fetched_at": "2026-12-31T16:02:12+00:00",
+      "articles": [
+        {
+          "title": "MAP: Where Colorado wildfires are burning - Colorado Springs Gazette",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ES1JpT25hSjFOSE50MUltd1BUNzBvM0pUZV9yYjZ6WEszQW90ZURxZkZrcGRCTmtuWnRveDFHc3Bwb1RWb0M5cFRKaFdRakNQMlBmc3dHYVZJX2xQUGFVZTZIX28?oc=5",
+          "published_at": "Fri, 17 Jul 2026 07:00:00 GMT",
+          "source": "Colorado Springs Gazette"
+        }
+      ]
+    },
+    "archive_zip": "threat_eonet_eonet_27421_20261231T160212Z.zip",
+    "archive_url": "/api/archives/threat_eonet_eonet_27421_20261231T160212Z.zip",
+    "retain_until": "2027-04-05T16:02:12+00:00"
   }
 ]
